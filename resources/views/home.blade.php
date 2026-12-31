@@ -1,4 +1,4 @@
-@include('layouts.nav')
+@include('layouts.nav', ['homeHeader' => true])
 <div class="super_container">
     <!-- Header -->
     <header class="header">
@@ -16,7 +16,7 @@
                                             style="font-size: 12px; margin-right: 8px;">{{ __('messages.site_language') }}</span>
                                         <ul class="lang_list" style="list-style: none; margin: 0; padding: 0;">
                                             <li class="hassubs" style="position: relative; display: inline-block;">
-                                                <a href="#" style="
+                                                <a href="#" aria-haspopup="true" aria-expanded="false" aria-label="{{ __('messages.site_language') }}" style="
                                                     display: flex;
                                                     align-items: center;
                                                     gap: 5px;
@@ -49,8 +49,7 @@
                                                     z-index: 1001;
                                                     list-style: none;
                                                     margin: 0;
-                                                " onmouseenter="this.style.opacity='1'; this.style.visibility='visible'; this.style.transform='translateY(0)';"
-                                                    onmouseleave="this.style.opacity='0'; this.style.visibility='hidden'; this.style.transform='translateY(-10px)';">
+                                                ">
                                                     <li><a href="{{ route('language.switch', 'en') }}"
                                                             class="language-switch {{ App::getLocale() == 'en' ? 'active' : '' }}"
                                                             style="
@@ -93,6 +92,7 @@
                                             dropdownToggle.addEventListener('click', function (e) {
                                                 e.preventDefault();
                                                 const isVisible = dropdownMenu.style.opacity === '1';
+                                                dropdownToggle.setAttribute('aria-expanded', String(!isVisible));
                                                 if (isVisible) {
                                                     dropdownMenu.style.opacity = '0';
                                                     dropdownMenu.style.visibility = 'hidden';
@@ -104,25 +104,23 @@
                                                 }
                                             });
 
-                                            // Handle hover for desktop
-                                            langDropdown.addEventListener('mouseenter', function () {
-                                                dropdownMenu.style.opacity = '1';
-                                                dropdownMenu.style.visibility = 'visible';
-                                                dropdownMenu.style.transform = 'translateY(0)';
-                                            });
-
-                                            langDropdown.addEventListener('mouseleave', function () {
-                                                dropdownMenu.style.opacity = '0';
-                                                dropdownMenu.style.visibility = 'hidden';
-                                                dropdownMenu.style.transform = 'translateY(-10px)';
-                                            });
-
                                             // Close dropdown when clicking outside
                                             document.addEventListener('click', function (e) {
                                                 if (!langDropdown.contains(e.target)) {
+                                                    dropdownToggle.setAttribute('aria-expanded', 'false');
                                                     dropdownMenu.style.opacity = '0';
                                                     dropdownMenu.style.visibility = 'hidden';
                                                     dropdownMenu.style.transform = 'translateY(-10px)';
+                                                }
+                                            });
+
+                                            document.addEventListener('keydown', function (e) {
+                                                if (e.key === 'Escape' && dropdownToggle.getAttribute('aria-expanded') === 'true') {
+                                                    dropdownMenu.style.opacity = '0';
+                                                    dropdownMenu.style.visibility = 'hidden';
+                                                    dropdownMenu.style.transform = 'translateY(-10px)';
+                                                    dropdownToggle.setAttribute('aria-expanded', 'false');
+                                                    dropdownToggle.focus();
                                                 }
                                             });
                                         });
@@ -152,12 +150,13 @@
                     <div class="col">
                         <div class="header_content d-flex flex-row align-items-center justify-content-start">
                             <div class="logo_container mr-auto">
-                                <a href="/">
+                                <a href="/" class="site-brand">
                                     <img src="{{ asset('images/logo2.jpg') }}" alt="Sprachraum" style="
                                                                 height: 70px;
                                                                 width: auto;
                                                                 max-width: 200px;
                                                             ">
+                                    <span class="site-brand-name">sprach<span>raum</span><small>{{ __('messages.brand_tagline') }}</small></span>
                                 </a>
                             </div>
                             <nav class="main_nav_contaner">
@@ -172,7 +171,7 @@
                             <div class="header_content_right ml-auto text-right">
                                 <div class="user">
                                     <a href="{{ backpack_url('login') }}" target="_blank"
-                                        title="{{ __('messages.admin_login') }}" style="
+                                        title="{{ __('messages.admin_login') }}" aria-label="{{ __('messages.admin_login') }}" rel="noopener noreferrer" style="
                                                     display: inline-flex;
                                                     align-items: center;
                                                     justify-content: center;
@@ -188,6 +187,7 @@
                                         onmouseover="this.style.background='#3b82f6'; this.style.color='white'; this.style.transform='scale(1.1)'"
                                         onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'; this.style.color='#3b82f6'; this.style.transform='scale(1)'">
                                         <i class="fa fa-user" aria-hidden="true"></i>
+                                        <span>{{ __('messages.admin_login') }}</span>
                                     </a>
                                 </div>
 
@@ -199,472 +199,59 @@
         </div>
     </header>
 
-    <!-- Modern Hero Section -->
-    <section class="hero-section" style="
-        background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8)), url('images/index_background.jpg');
-        background-size: cover;
-        background-position: center;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        position: relative;
-        overflow: hidden;
-        padding-top: 20px;
-        margin-top: 0;
-    ">
-        <div class="hero-particles"></div>
+    @include('components.home-hero')
 
-        <!-- Animated CTA Pointer -->
-        <div style="
-            position: absolute;
-            bottom: 80px;
-            right: 5%;
-            z-index: 10;
-            animation: bounce-in 2s ease-out 0.5s both;
-        ">
-            <div style="
-                background: linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(10, 179, 117, 0.95));
-                backdrop-filter: blur(20px);
-                border-radius: 20px;
-                padding: 16px 24px;
-                border: 2px solid rgba(255, 255, 255, 0.3);
-                box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
-                position: relative;
-                white-space: nowrap;
-            ">
-                <div style="
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                    color: white;
-                    font-weight: 700;
-                    font-size: 1rem;
-                    animation: pulse-glow 2s ease-in-out infinite;
-                ">
-                    <span style="font-size: 1.3rem; animation: bounce-emoji 1.5s ease-in-out infinite;">👇</span>
-                    Join our Community
-                </div>
-
-                <!-- Connecting arrow line -->
-                <div style="
-                    position: absolute;
-                    bottom: -60px;
-                    right: 30px;
-                    width: 3px;
-                    height: 60px;
-                    background: linear-gradient(to bottom, rgba(16, 185, 129, 0.8), transparent);
-                    border-radius: 2px;
-                    animation: draw-line 1.5s ease-out 1s forwards;
-                "></div>
-
-                <!-- Animated arrow pointing down -->
-                <div style="
-                    position: absolute;
-                    bottom: -75px;
-                    right: 24px;
-                    color: #10b981;
-                    font-size: 1.5rem;
-                    animation: arrow-bounce 1.5s ease-in-out 1.5s infinite;
-                ">↓</div>
-            </div>
-
-            <!-- Radiant glow effect -->
-            <div style="
-                position: absolute;
-                inset: -8px;
-                background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(16, 185, 129, 0.1));
-                border-radius: 25px;
-                z-index: -1;
-                animation: glow-pulse 2s ease-in-out infinite;
-                filter: blur(8px);
-            "></div>
+<section class="community-plans" aria-labelledby="community-plans-title">
+    <div class="community-plans-inner">
+        <div class="community-plans-heading">
+            <span class="community-plans-eyebrow">{{ __('messages.community_plans_eyebrow') }}</span>
+            <h2 id="community-plans-title">{{ __('messages.community_plans_title') }}</h2>
+            <p>{{ __('messages.community_plans_intro') }}</p>
         </div>
-
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
-                <div class="col-lg-6">
-                    <div class="hero-content text-white" style="animation: fadeInUp 1s ease-out;">
-                        <h1 class="hero-title mb-4" style="
-                            font-size: clamp(2.5rem, 5vw, 4rem);
-                            font-weight: 500;
-                            line-height: 1.2;
-                            background: linear-gradient(45deg, #fff, #e0e7ff);
-                            -webkit-background-clip: text;
-                            -webkit-text-fill-color: transparent;
-                            background-clip: text;
-                        ">
-
-                        </h1>
-                        <p class="hero-subtitle mb-5" style="
-                            font-size: 1.25rem;
-                            opacity: 0.9;
-                            line-height: 1.6;
-                        ">
-                            {{ __('messages.hero_subtitle') }}
-                        </p>
-                        <div class="hero-buttons">
-                            <a href="#register" class="btn btn-hero-primary me-3 mb-3" style="
-                                background: linear-gradient(45deg, #10b981, #059669);
-                                border: none;
-                                padding: 15px 30px;
-                                font-weight: 600;
-                                border-radius: 50px;
-                                text-decoration: none;
-                                color: white;
-                                transition: all 0.3s ease;
-                                box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
-                            ">
-                                {{ __('messages.start_learning') }}
-                            </a>
-                            <a href="#events" class="btn btn-hero-secondary mb-3" style="
-                                background: rgba(255, 255, 255, 0.1);
-                                border: 2px solid rgba(255, 255, 255, 0.3);
-                                padding: 13px 28px;
-                                font-weight: 600;
-                                border-radius: 50px;
-                                text-decoration: none;
-                                color: white;
-                                transition: all 0.3s ease;
-                                backdrop-filter: blur(10px);
-                            ">
-                                {{ __('messages.view_events') }}
-                            </a>
-                        </div>
-                    </div>
+        <div class="community-plan-grid">
+            <article class="community-plan community-plan-free">
+                <div class="community-plan-top">
+                    <span class="community-plan-icon"><i class="fa fa-user-o" aria-hidden="true"></i></span>
+                    <span class="community-plan-badge">{{ __('messages.community_coming_soon') }}</span>
                 </div>
-
-                <!-- Right Image Column with Animations -->
-                <div class="col-lg-6 text-center">
-                    <div class="hero-image" style="position: relative; display: flex; justify-content: center; align-items: center; animation: fadeInRight 1s ease-out 0.3s both;">
-
-                        <!-- Animated background blobs -->
-                        <div style="
-                            position: absolute;
-                            width: 400px;
-                            height: 350px;
-                            background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(16, 185, 129, 0.2));
-                            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-                            animation: morph 8s ease-in-out infinite;
-                            z-index: 0;
-                            filter: blur(40px);
-                        "></div>
-
-                        <!-- Main illustration container -->
-                        <div style="
-                            position: relative;
-                            z-index: 1;
-                            width: 100%;
-                            max-width: 450px;
-                            animation: float 6s ease-in-out infinite;
-                        ">
-                            <!-- Outer border circle with glow -->
-                            <div style="
-                                position: absolute;
-                                top: 50%;
-                                left: 50%;
-                                transform: translate(-50%, -50%);
-                                width: 380px;
-                                height: 280px;
-                                border: 3px solid rgba(59, 130, 246, 0.6);
-                                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-                                animation: rotate-shape 20s linear infinite, glow-border 3s ease-in-out infinite;
-                                box-shadow: 0 0 40px rgba(59, 130, 246, 0.3), inset 0 0 40px rgba(59, 130, 246, 0.1);
-                            "></div>
-
-                            <!-- Image placeholder with gradient -->
-                            <div style="
-                                position: relative;
-                                width: 100%;
-                                aspect-ratio: 4/3;
-                                background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(16, 185, 129, 0.15));
-                                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-                                overflow: hidden;
-                                border: 2px solid rgba(255, 255, 255, 0.15);
-                                box-shadow: 0 25px 60px rgba(59, 130, 246, 0.2), inset 0 0 40px rgba(255, 255, 255, 0.1);
-                                animation: scale-shape 4s ease-in-out infinite;
-                            ">
-                                <!-- Image or content can go here -->
-                                <img src="images/index_background.jpg" alt="Learning" style="
-                                    width: 100%;
-                                    height: 100%;
-                                    object-fit: cover;
-                                    opacity: 0.7;
-                                ">
-
-                                <!-- Overlay gradient -->
-                                <div style="
-                                    position: absolute;
-                                    inset: 0;
-                                    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.2));
-                                "></div>
-                            </div>
-
-                            <!-- Floating accent circles -->
-                            <div style="
-                                position: absolute;
-                                top: -20px;
-                                right: -30px;
-                                width: 120px;
-                                height: 120px;
-                                background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(16, 185, 129, 0.2));
-                                border-radius: 50%;
-                                animation: float-accent-1 6s ease-in-out infinite;
-                                backdrop-filter: blur(20px);
-                                border: 2px solid rgba(16, 185, 129, 0.3);
-                            "></div>
-
-                            <div style="
-                                position: absolute;
-                                bottom: -40px;
-                                left: -50px;
-                                width: 100px;
-                                height: 100px;
-                                background: linear-gradient(135deg, rgba(59, 130, 246, 0.3), rgba(59, 130, 246, 0.1));
-                                border-radius: 50%;
-                                animation: float-accent-2 8s ease-in-out infinite;
-                                backdrop-filter: blur(20px);
-                                border: 2px solid rgba(59, 130, 246, 0.2);
-                            "></div>
-
-                            <!-- Learning icons -->
-                            <div style="
-                                position: absolute;
-                                top: 30px;
-                                right: 30px;
-                                display: flex;
-                                flex-direction: column;
-                                gap: 15px;
-                                animation: fadeInRight 1s ease-out 0.6s both;
-                            ">
-                                <div style="
-                                    background: rgba(255, 255, 255, 0.1);
-                                    backdrop-filter: blur(20px);
-                                    border-radius: 15px;
-                                    padding: 12px;
-                                    border: 1px solid rgba(255, 255, 255, 0.2);
-                                    font-size: 1.5rem;
-                                    animation: bounce-icon 2s ease-in-out infinite;
-                                ">🎓</div>
-                                <div style="
-                                    background: rgba(255, 255, 255, 0.1);
-                                    backdrop-filter: blur(20px);
-                                    border-radius: 15px;
-                                    padding: 12px;
-                                    border: 1px solid rgba(255, 255, 255, 0.2);
-                                    font-size: 1.5rem;
-                                    animation: bounce-icon 2s ease-in-out 0.3s infinite;
-                                ">💬</div>
-                                <div style="
-                                    background: rgba(255, 255, 255, 0.1);
-                                    backdrop-filter: blur(20px);
-                                    border-radius: 15px;
-                                    padding: 12px;
-                                    border: 1px solid rgba(255, 255, 255, 0.2);
-                                    font-size: 1.5rem;
-                                    animation: bounce-icon 2s ease-in-out 0.6s infinite;
-                                ">🎯</div>
-                            </div>
-                        </div>
-                    </div>
+                <h3>{{ __('messages.community_free_title') }}</h3>
+                <p class="community-plan-description">{{ __('messages.community_free_description') }}</p>
+                <div class="community-plan-price">{{ __('messages.community_free_price') }}</div>
+                <p class="community-plan-note">{{ __('messages.community_free_note') }}</p>
+                <div class="community-plan-divider"></div>
+                <p class="community-plan-list-title">{{ __('messages.community_planned_benefits') }}</p>
+                <ul class="community-plan-features">
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_weekly_content') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_peer_network') }}</span></li>
+                </ul>
+                <a href="javascript:void(0);" class="community-plan-button community-plan-button-secondary contactUsBtn">{{ __('messages.community_ask_free') }} <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="community-plan community-plan-paid">
+                <div class="community-plan-top">
+                    <span class="community-plan-icon"><i class="fa fa-star-o" aria-hidden="true"></i></span>
+                    <span class="community-plan-badge">{{ __('messages.community_full_access') }}</span>
                 </div>
-
-            </div>
-        </div>
-
-        <!-- Animation Styles -->
-        <style>
-            @keyframes morph {
-                0%, 100% {
-                    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-                }
-                50% {
-                    border-radius: 30% 70% 40% 60% / 50% 40% 70% 30%;
-                }
-            }
-
-            @keyframes rotate-shape {
-                from {
-                    transform: translate(-50%, -50%) rotate(0deg);
-                }
-                to {
-                    transform: translate(-50%, -50%) rotate(360deg);
-                }
-            }
-
-            @keyframes scale-shape {
-                0%, 100% {
-                    transform: scale(1);
-                }
-                50% {
-                    transform: scale(1.02);
-                }
-            }
-
-            @keyframes float {
-                0%, 100% {
-                    transform: translateY(0px);
-                }
-                50% {
-                    transform: translateY(-20px);
-                }
-            }
-
-            @keyframes float-accent-1 {
-                0%, 100% {
-                    transform: translateY(0px) translateX(0px);
-                }
-                50% {
-                    transform: translateY(-25px) translateX(15px);
-                }
-            }
-
-            @keyframes float-accent-2 {
-                0%, 100% {
-                    transform: translateY(0px) translateX(0px);
-                }
-                50% {
-                    transform: translateY(25px) translateX(-15px);
-                }
-            }
-
-            @keyframes bounce-icon {
-                0%, 100% {
-                    transform: translateY(0);
-                }
-                50% {
-                    transform: translateY(-12px);
-                }
-            }
-
-            @keyframes glow-border {
-                0%, 100% {
-                    box-shadow: 0 0 40px rgba(59, 130, 246, 0.3), inset 0 0 40px rgba(59, 130, 246, 0.1);
-                }
-                50% {
-                    box-shadow: 0 0 60px rgba(59, 130, 246, 0.5), inset 0 0 60px rgba(59, 130, 246, 0.2);
-                }
-            }
-
-            @keyframes fadeInRight {
-                from {
-                    opacity: 0;
-                    transform: translateX(40px);
-                }
-                to {
-                    opacity: 1;
-                    transform: translateX(0);
-                }
-            }
-
-            @keyframes bounce-in {
-                0% {
-                    opacity: 0;
-                    transform: translateY(30px) scale(0.8);
-                }
-                70% {
-                    transform: translateY(-5px) scale(1.05);
-                }
-                100% {
-                    opacity: 1;
-                    transform: translateY(0) scale(1);
-                }
-            }
-
-            @keyframes pulse-glow {
-                0%, 100% {
-                    filter: drop-shadow(0 0 0px rgba(255, 255, 255, 0));
-                }
-                50% {
-                    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
-                }
-            }
-
-            @keyframes bounce-emoji {
-                0%, 100% {
-                    transform: translateY(0);
-                }
-                50% {
-                    transform: translateY(-8px);
-                }
-            }
-
-            @keyframes arrow-bounce {
-                0% {
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-                40% {
-                    opacity: 0.7;
-                    transform: translateY(8px);
-                }
-                70% {
-                    opacity: 0;
-                    transform: translateY(16px);
-                }
-                100% {
-                    opacity: 0;
-                    transform: translateY(16px);
-                }
-            }
-
-            @keyframes draw-line {
-                from {
-                    height: 0;
-                }
-                to {
-                    height: 60px;
-                }
-            }
-
-            @keyframes glow-pulse {
-                0%, 100% {
-                    box-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
-                }
-                50% {
-                    box-shadow: 0 0 50px rgba(16, 185, 129, 0.8);
-                }
-            }
-        </style>
-    </section>
-
-
-
-
-<!-- Community Offer Section -->
-<section class="community-info-section" style="background: linear-gradient(120deg, #232e3a 60%, #1e3c4c 100%); padding: 3.5rem 0 2.5rem 0;">
-    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2.5rem;">
-        <div class="community-info-card" style="background: rgba(255,255,255,0.10); border-radius: 2rem; padding: 2.8rem 2.2rem; max-width: 540px; color: #fff; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25);">
-            <h2 style="color: #1de9b6; font-weight: 800; font-size: 2.2rem; margin-bottom: 0.7rem; letter-spacing: 1px;">Why Join Our Community?</h2>
-            <h4 style="color: #b0bec5; margin-bottom: 1.7rem; font-weight: 600;">What We Offer</h4>
-            <ul style="margin-bottom: 2rem; font-size: 1.08rem; line-height: 1.7; padding-left: 1.2rem;">
-                <li style="margin-bottom: 0.4rem;">✔️ FREE Monthly German game meetups and events (trips, German movie nights etc) for  community building and in person practice</li>
-                <li style="margin-bottom: 0.4rem;">✔️ FREE Monthly 30 minute online conversation class based on a topic.</li>
-                <li style="margin-bottom: 0.4rem;">✔️ FREE Access to exclusive learning materials</li>
-                <li style="margin-bottom: 0.4rem;">✔️ FREE Weekly learning content (grammar, quizzes, listening practice, writing and speaking prompts and more)</li>
-                <li style="margin-bottom: 0.4rem;">✔️ Supportive peer network</li>
-                <li style="margin-bottom: 0.4rem;">✔️ Q&amp;A with experienced tutors</li>
-
-            </ul>
-            <div style="margin-bottom: 1.7rem;">
-                <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                    <span style="background: #1de9b6; color: #232e3a; padding: 0.5rem 1.2rem; border-radius: 1rem; font-weight: bold; font-size: 1.13rem; display: inline-block;">
-                        Monthly: <span style="color:#0e766e; font-weight:900;">€10</span>
-                    </span>
-                    <span style="background: #34d399; color: #232e3a; padding: 0.5rem 1.2rem; border-radius: 1rem; font-weight: bold; font-size: 1.13rem; display: inline-block;">
-                        3 Months: <span style="color:#0e766e; font-weight:900;">€25</span>
-                    </span>
-                    <span style="background: #06b6d4; color: #232e3a; padding: 0.5rem 1.2rem; border-radius: 1rem; font-weight: bold; font-size: 1.13rem; display: inline-block;">
-                        6 Months: <span style="color:#0e766e; font-weight:900;">€50</span>
-                    </span>
-                    <span style="background: #818cf8; color: #232e3a; padding: 0.5rem 1.2rem; border-radius: 1rem; font-weight: bold; font-size: 1.13rem; display: inline-block;">
-                        1 Year: <span style="color:#0e766e; font-weight:900;">€105</span>
-                    </span>
+                <h3>{{ __('messages.community_paid_title') }}</h3>
+                <p class="community-plan-description">{{ __('messages.community_paid_description') }}</p>
+                <div class="community-plan-price">€10 <span>{{ __('messages.community_per_month') }}</span></div>
+                <p class="community-plan-note">{{ __('messages.community_more_options') }}</p>
+                <div class="community-plan-divider"></div>
+                <p class="community-plan-list-title">{{ __('messages.community_whats_included') }}</p>
+                <ul class="community-plan-features">
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_weekly_content') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_peer_network') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_meetups') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_conversation_class') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_materials') }}</span></li>
+                    <li><i class="fa fa-check" aria-hidden="true"></i><span>{{ __('messages.community_tutor_questions') }}</span></li>
+                </ul>
+                <div class="community-plan-options">
+                    <span>{{ __('messages.community_three_months') }} <strong>€25</strong></span>
+                    <span>{{ __('messages.community_six_months') }} <strong>€50</strong></span>
+                    <span>{{ __('messages.community_one_year') }} <strong>€105</strong></span>
                 </div>
-            </div>
-            <a href="{{ route('community.register') }}" style="background: linear-gradient(90deg, #1de9b6 60%, #06b6d4 100%); color: #232e3a; padding: 0.8rem 2.3rem; border-radius: 2rem; font-weight: bold; text-decoration: none; font-size: 1.15rem; box-shadow: 0 4px 18px rgba(30,233,182,0.13); transition: background 0.2s, box-shadow 0.2s; letter-spacing: 0.5px;">
-                Join Now
-
-            </a>
+                <a href="{{ route('community.register') }}" class="community-plan-button community-plan-button-primary">{{ __('messages.community_join_paid') }} <span aria-hidden="true">&rarr;</span></a>
+            </article>
         </div>
     </div>
 </section>
@@ -883,505 +470,9 @@
 
 
 
-    <!-- Modern Instructor Section -->
-    <section class="instructor-section py-5" style="background: linear-gradient(135deg, #1e293b, #334155); position: relative; overflow: hidden;">
-        <!-- Decorative background elements -->
-        <div style="position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: rgba(16, 185, 129, 0.1); border-radius: 50%; filter: blur(40px);"></div>
-        <div style="position: absolute; bottom: -50px; left: -50px; width: 250px; height: 250px; background: rgba(59, 130, 246, 0.08); border-radius: 50%; filter: blur(40px);"></div>
+    @include('components.home-instructor')
 
-        <div class="container" style="position: relative; z-index: 1;">
-            <div class="row align-items-center g-5">
-                <!-- Left Content Column -->
-                <div class="col-lg-6 mb-4 mb-lg-0">
-                    <div class="instructor-content text-white">
-                        <h2 style="
-                            font-size: clamp(2rem, 4vw, 3rem);
-                            font-weight: 700;
-                            margin-bottom: 1.5rem;
-                            background: linear-gradient(45deg, #fff, #e0e7ff);
-                            -webkit-background-clip: text;
-                            -webkit-text-fill-color: transparent;
-                            background-clip: text;
-                            letter-spacing: -0.5px;
-                        ">{{ __('messages.favourite_tutor') }}</h2>
-
-                        <!-- Main Instructor Card -->
-                        <div class="instructor-card" style="
-                            background: rgba(255, 255, 255, 0.08);
-                            backdrop-filter: blur(30px);
-                            border-radius: 25px;
-                            padding: 40px;
-                            border: 1px solid rgba(255, 255, 255, 0.15);
-                            transition: all 0.4s ease;
-                            margin-bottom: 30px;
-                        " onmouseover="this.style.background='rgba(255, 255, 255, 0.12)'; this.style.transform='translateY(-5px)'; this.style.boxShadow='0 25px 50px rgba(16, 185, 129, 0.2)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.08)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-                            <h3 style="color: #10b981; font-weight: 700; margin-bottom: 8px; font-size: 1.8rem;">Tamara Terbul</h3>
-                            <p style="color: #94a3b8; margin-bottom: 20px; font-weight: 500; font-size: 1rem;">
-                                {{ __('messages.german_expert') }}</p>
-                            <p style="color: rgba(255, 255, 255, 0.85); line-height: 1.8; margin-bottom: 25px; font-size: 0.95rem;">
-                                {{ __('messages.instructor_description') }}
-                            </p>
-
-                            <!-- Social Links -->
-                            <div class="social-links" style="display: flex; gap: 12px; align-items: center;">
-                                <span style="color: #94a3b8; font-size: 0.85rem;">{{ __('messages.follow_us') }}:</span>
-                                <a href="https://www.linkedin.com/in/tamara-terbul-411b5493/" target="_blank" style="
-                                    display: inline-flex;
-                                    align-items: center;
-                                    justify-content: center;
-                                    width: 45px;
-                                    height: 45px;
-                                    background: rgba(255, 255, 255, 0.1);
-                                    border-radius: 12px;
-                                    color: #10b981;
-                                    text-decoration: none;
-                                    transition: all 0.3s ease;
-                                    border: 1px solid rgba(16, 185, 129, 0.3);
-                                    font-size: 1.1rem;
-                                " onmouseover="this.style.background='rgba(16, 185, 129, 0.2)'; this.style.color='white'; this.style.transform='scale(1.1) translateY(-3px)';" onmouseout="this.style.background='rgba(255, 255, 255, 0.1)'; this.style.color='#10b981'; this.style.transform='scale(1) translateY(0)';">
-                                    <i class="fab fa-linkedin"></i>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Stats Grid -->
-                        <div class="stats-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                            <div class="stat-box" style="
-                                background: rgba(16, 185, 129, 0.1);
-                                backdrop-filter: blur(20px);
-                                border-radius: 18px;
-                                padding: 20px;
-                                border: 1px solid rgba(16, 185, 129, 0.2);
-                                text-center;
-                                transition: all 0.3s ease;
-                            " onmouseover="this.style.background='rgba(16, 185, 129, 0.15)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.background='rgba(16, 185, 129, 0.1)'; this.style.transform='translateY(0)';">
-                                <div style="font-size: 2rem; font-weight: 700; color: #10b981; line-height: 1;">50+</div>
-                                <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; margin-top: 8px;">{{ __('messages.students') }}</div>
-                            </div>
-                            <div class="stat-box" style="
-                                background: rgba(16, 185, 129, 0.1);
-                                backdrop-filter: blur(20px);
-                                border-radius: 18px;
-                                padding: 20px;
-                                border: 1px solid rgba(16, 185, 129, 0.2);
-                                text-center;
-                                transition: all 0.3s ease;
-                            " onmouseover="this.style.background='rgba(16, 185, 129, 0.15)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.background='rgba(16, 185, 129, 0.1)'; this.style.transform='translateY(0)';">
-                                <div style="font-size: 2rem; font-weight: 700; color: #10b981; line-height: 1;">500+</div>
-                                <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; margin-top: 8px;">{{ __('messages.classes') }}</div>
-                            </div>
-                            <div class="stat-box" style="
-                                background: rgba(59, 130, 246, 0.1);
-                                backdrop-filter: blur(20px);
-                                border-radius: 18px;
-                                padding: 20px;
-                                border: 1px solid rgba(59, 130, 246, 0.2);
-                                text-center;
-                                transition: all 0.3s ease;
-                            " onmouseover="this.style.background='rgba(59, 130, 246, 0.15)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'; this.style.transform='translateY(0)';">
-                                <div style="font-size: 2rem; font-weight: 700; color: #3b82f6; line-height: 1;">95%</div>
-                                <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; margin-top: 8px;">{{ __('messages.success_rate') }}</div>
-                            </div>
-                            <div class="stat-box" style="
-                                background: rgba(59, 130, 246, 0.1);
-                                backdrop-filter: blur(20px);
-                                border-radius: 18px;
-                                padding: 20px;
-                                border: 1px solid rgba(59, 130, 246, 0.2);
-                                text-center;
-                                transition: all 0.3s ease;
-                            " onmouseover="this.style.background='rgba(59, 130, 246, 0.15)'; this.style.transform='translateY(-3px)';" onmouseout="this.style.background='rgba(59, 130, 246, 0.1)'; this.style.transform='translateY(0)';">
-                                <div style="font-size: 2rem; font-weight: 700; color: #3b82f6; line-height: 1;">A1-C2</div>
-                                <div style="color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; margin-top: 8px;">{{ __('messages.all_levels') }}</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Image Column -->
-                <div class="col-lg-6 text-center">
-                    <div class="instructor-image" style="position: relative; display: flex; justify-content: center; align-items: center;">
-                        <!-- Animated background circle -->
-                        <div style="
-                            position: absolute;
-                            width: 350px;
-                            height: 350px;
-                            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(59, 130, 246, 0.2));
-                            border-radius: 50%;
-                            animation: pulse 6s ease-in-out infinite;
-                            z-index: -1;
-                        "></div>
-
-                        <img src="images/wifey.jpg" alt="Tamara Terbul" style="
-                            width: 280px;
-                            height: 280px;
-                            border-radius: 50%;
-                            object-fit: cover;
-                            border: 6px solid rgba(255, 255, 255, 0.15);
-                            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(16, 185, 129, 0.1);
-                            transition: all 0.4s ease;
-                            animation: floatImage 6s ease-in-out infinite;
-                        " onmouseover="this.style.transform='scale(1.05) rotateZ(2deg)'; this.style.boxShadow='0 40px 80px rgba(16, 185, 129, 0.3), inset 0 0 60px rgba(16, 185, 129, 0.2)';" onmouseout="this.style.transform='scale(1) rotateZ(0deg)'; this.style.boxShadow='0 30px 60px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(16, 185, 129, 0.1)';">
-
-                        <!-- Experience Badge -->
-                        <div style="
-                            position: absolute;
-                            top: 20px;
-                            right: 40px;
-                            background: linear-gradient(135deg, #10b981, #059669);
-                            color: white;
-                            padding: 14px 24px;
-                            border-radius: 25px;
-                            font-weight: 700;
-                            font-size: 0.9rem;
-                            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
-                            border: 2px solid rgba(255, 255, 255, 0.2);
-                            backdrop-filter: blur(10px);
-                            white-space: nowrap;
-                            transition: all 0.3s ease;
-                        " onmouseover="this.style.transform='scale(1.1) translateY(-5px)'; this.style.boxShadow='0 15px 40px rgba(16, 185, 129, 0.5)';" onmouseout="this.style.transform='scale(1) translateY(0)'; this.style.boxShadow='0 8px 25px rgba(16, 185, 129, 0.4)';">
-                            ⭐ {{ __('messages.years_experience') }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- CSS Animations -->
-        <style>
-            @keyframes pulse {
-                0%, 100% { transform: scale(1); opacity: 0.5; }
-                50% { transform: scale(1.05); opacity: 0.7; }
-            }
-            @keyframes floatImage {
-                0%, 100% { transform: translateY(0px); }
-                50% { transform: translateY(-15px); }
-            }
-        </style>
-    </section>
-
-    <!-- Modern Registration Section -->
-    <section id="register" class="register-section py-5" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe);">
-        <div class="container">
-            <div class="row">
-                <div class="col-12 text-center mb-5">
-                    <h2 style="
-                        font-size: clamp(2rem, 4vw, 3rem);
-                        font-weight: 700;
-                        color: #1e293b;
-                        margin-bottom: 1rem;
-                    ">{{ __('messages.join_community') }}</h2>
-                    <p style="
-                        font-size: 1.1rem;
-                        color: #64748b;
-                        max-width: 600px;
-                        margin: 0 auto;
-                    ">{{ __('messages.registration_subtitle') }}</p>
-                </div>
-            </div>
-
-            <div class="row g-3">
-                <!-- Events Registration Form -->
-                <div class="col-lg-6" style="display: flex;">
-                    <div class="registration-form" id="eventsFormWrapper" style="
-                        background: white;
-                        border-radius: 25px;
-                        padding: 15px;
-                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-                        border: 1px solid rgba(226, 232, 240, 0.8);
-                        transition: all 0.3s ease;
-                        width: 100%;
-                        min-height: auto;
-                    ">
-                        <!-- Collapsible Header -->
-                        <div id="eventsToggleBtn" class="form-header text-center"
-                            style="cursor: pointer; user-select: none; transition: all 0.3s ease; margin: 0;"
-                            onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
-                            <div style="font-size: 3rem; margin-bottom: 10px;">🎉</div>
-                            <h3 style="color: #1e293b; font-weight: 600; margin-bottom: 8px; margin-top: 0;">
-                                {{ __('messages.events_hangouts') }}</h3>
-                            <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 10px; margin-top: 5px;">{{ __('messages.events_description') }}</p>
-                            <div style="font-size: 1.2rem; color: #3b82f6; margin-top: 8px; transition: transform 0.3s ease;"
-                                id="eventsToggleIcon">▼</div>
-                        </div>
-
-                        <!-- Form Container (Hidden by default) -->
-                        <div id="eventsFormContainer"
-                            style="display: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-top: 20px;">
-                            <form id="event_register_form" method="POST" action="/register-user">
-                                @csrf
-                                <input type="hidden" name="type" value="Hangout">
-
-                                <div class="row g-3">
-                                    <!-- Event Selection -->
-                                    <div class="col-12">
-                                        <label
-                                            style="color: #374151; font-weight: 500; margin-bottom: 10px; display: block; font-size: 0.95rem;">
-                                            {{ __('messages.select_event') }}
-                                        </label>
-                                        <select name="hangout_id" id="eventHangoutSelect"
-                                            class="form-select modern-input" required style="
-                                        border-radius: 15px;
-                                        border: 2px solid #e2e8f0;
-                                        padding: 15px;
-                                        font-size: 1rem;
-                                        width: 100%;
-                                    ">
-                                            <option value="">{{ __('messages.loading_events') }}</option>
-                                        </select>
-                                    </div>
-                                    <br>
-
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.first_name') }}</label>
-                                            <input type="text" name="first_name" class="form-control modern-input"
-                                                placeholder="{{ __('messages.first_name') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.last_name') }}</label>
-                                            <input type="text" name="last_name" class="form-control modern-input"
-                                                placeholder="{{ __('messages.last_name') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.email_address') }}</label>
-                                            <input type="email" name="email" class="form-control modern-input"
-                                                placeholder="{{ __('messages.email_address') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.phone_number') }}</label>
-                                            <input type="tel" name="phone" class="form-control modern-input"
-                                                placeholder="{{ __('messages.phone_number') }}" style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.city') }}</label>
-                                            <input type="text" name="city" class="form-control modern-input"
-                                                placeholder="{{ __('messages.city') }}" style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-
-                                    <div class="col-12 text-center mt-4">
-                                        <button type="submit" class="btn-submit" style="
-                                        background: linear-gradient(45deg, #f59e0b, #d97706);
-                                        border: none;
-                                        color: white;
-                                        padding: 18px 40px;
-                                        border-radius: 50px;
-                                        font-size: 1.1rem;
-                                        font-weight: 600;
-                                        transition: all 0.3s ease;
-                                        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
-                                        width: 100%;
-                                    ">
-                                            🎉 {{ __('messages.register_for_event') }}
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Classes Registration Form -->
-                <div class="col-lg-6" style="display: flex;">
-                    <div class="registration-form" id="classesFormWrapper" style="
-                        background: white;
-                        border-radius: 25px;
-                        padding: 15px;
-                        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-                        border: 1px solid rgba(226, 232, 240, 0.8);
-                        transition: all 0.3s ease;
-                        width: 100%;
-                        min-height: auto;
-                    ">
-                        <!-- Collapsible Header -->
-                        <div id="classesToggleBtn" class="form-header text-center"
-                            style="cursor: pointer; user-select: none; transition: all 0.3s ease; margin: 0;"
-                            onmouseover="this.style.opacity='0.8';" onmouseout="this.style.opacity='1';">
-                            <div style="font-size: 3rem; margin-bottom: 10px;">📚</div>
-                            <h3 style="color: #1e293b; font-weight: 600; margin-bottom: 8px; margin-top: 0;">
-                                {{ __('messages.structured_classes') }}</h3>
-                            <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 10px; margin-top: 5px;">{{ __('messages.classes_description') }}</p>
-                            <div style="font-size: 1.2rem; color: #3b82f6; margin-top: 8px; transition: transform 0.3s ease;"
-                                id="classesToggleIcon">▼</div>
-                        </div>
-
-                        <!-- Form Container (Hidden by default) -->
-                        <div id="classesFormContainer"
-                            style="display: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-top: 20px;">
-                            <form id="class_register_form" method="POST" action="/register-user">
-                                @csrf
-                                <input type="hidden" name="type" value="Classes">
-
-                                <div class="row g-3">
-
-                                    <!-- Class Booking Section -->
-                                    <div class="col-12">
-                                        <div class="class-booking-container mt-2 p-3" style="
-                                        background: #f8fafc;
-                                        border-radius: 20px;
-                                        border: 2px solid #e2e8f0;
-                                    ">
-                                            <div class="mb-3">
-                                                <label for="classLevelSelect"
-                                                    style="color: #374151; font-weight: 500; margin-bottom: 10px; display: block;">
-                                                    {{ __('messages.choose_level') }}
-                                                </label>
-                                                <select id="classLevelSelect" class="form-select modern-input" style="
-                                                border-radius: 15px;
-                                                border: 2px solid #e2e8f0;
-                                                padding: 15px;
-                                            ">
-                                                    <option value="">{{ __('messages.select_level') }}</option>
-                                                </select>
-                                            </div>
-
-                                            <div id="classOptions" style="display:none;"></div>
-
-                                            <input type="hidden" name="class_schedule_id" id="selectedClassSchedule">
-                                        </div>
-                                    </div>
-
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                            <label style="color: #64748b;">{{ __('messages.first_name') }}</label>
-                                            <input type="text" name="first_name" class="form-control modern-input"
-                                                placeholder="{{ __('messages.first_name') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                             <label style="color: #64748b;">{{ __('messages.last_name') }}</label>
-                                            <input type="text" name="last_name" class="form-control modern-input"
-                                                placeholder="{{ __('messages.last_name') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                             <label style="color: #64748b;">{{ __('messages.email_address') }}</label>
-                                            <input type="email" name="email" class="form-control modern-input"
-                                                placeholder="{{ __('messages.email_address') }}" required style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                             <label style="color: #64748b;">{{ __('messages.phone_number') }}</label>
-                                            <input type="tel" name="phone" class="form-control modern-input"
-                                                placeholder="{{ __('messages.phone_number') }}" style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-floating">
-                                             <label style="color: #64748b;">{{ __('messages.city') }}</label>
-                                            <input type="text" name="city" class="form-control modern-input"
-                                                placeholder="{{ __('messages.city') }}" style="
-                                            border-radius: 15px;
-                                            border: 2px solid #e2e8f0;
-                                            padding: 20px 15px;
-                                            font-size: 1rem;
-                                            transition: all 0.3s ease;
-                                        ">
-
-                                        </div>
-                                    </div>
-
-
-
-                                    <div class="col-12 text-center mt-4">
-                                        <button type="submit" class="btn-submit" style="
-                                        background: linear-gradient(45deg, #3b82f6, #1d4ed8);
-                                        border: none;
-                                        color: white;
-                                        padding: 18px 40px;
-                                        border-radius: 50px;
-                                        font-size: 1.1rem;
-                                        font-weight: 600;
-                                        transition: all 0.3s ease;
-                                        box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
-                                        width: 100%;
-                                    ">
-                                            📚 {{ __('messages.register_for_class') }}
-                                        </button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('components.home-registration')
 
     <!-- Modern Events Section -->
     <section id="events" class="events-section py-5" style="background: linear-gradient(135deg, #1e293b, #334155);">
@@ -2745,8 +1836,11 @@
         const translations = {
             selectEvent: '{{ __("messages.select_event") }}',
             loadingEvents: '{{ __("messages.loading_events") }}',
-            noEventsAvailable: 'No events available',
-            errorLoadingEvents: 'Error loading events',
+            noEventsAvailable: @json(__('messages.session_no_events')),
+            errorLoadingEvents: @json(__('messages.session_events_load_error')),
+            noClassesAvailable: @json(__('messages.session_classes_unavailable')),
+            errorLoadingClasses: @json(__('messages.session_classes_load_error')),
+            errorLoadingLevels: @json(__('messages.session_levels_load_error')),
             selectLevel: '{{ __("messages.select_level") }}',
             selectDate: '{{ __("messages.select_date") }}',
             noTimeSlots: '{{ __("messages.no_time_slots") }}',
@@ -2778,12 +1872,12 @@
         document.addEventListener('DOMContentLoaded', function () {
             // Elements for both forms
             const levelSelect = document.getElementById('classLevelSelect');
-            const classOptions = document.getElementById('classOptions');
-            const classOptionButtons = document.getElementById('classOptionButtons');
+            const classScheduleFeedback = document.getElementById('classScheduleFeedback');
             const selectedClassSchedule = document.getElementById('selectedClassSchedule');
             const eventHangoutSelect = document.getElementById('eventHangoutSelect');
 
             let selectedLevel = null;
+            let classRequestId = 0;
 
             // Function to get fresh CSRF token
             function getCsrfToken() {
@@ -2815,7 +1909,7 @@
             }
 
             // Smooth scrolling for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
                     const target = document.querySelector(this.getAttribute('href'));
@@ -2835,7 +1929,10 @@
                     'X-CSRF-TOKEN': getCsrfToken()
                 }
             })
-                .then(res => res.json())
+                .then(res => {
+                    if (!res.ok) throw new Error('Could not load events');
+                    return res.json();
+                })
                 .then(data => {
                     eventHangoutSelect.innerHTML = `<option value="">${translations.selectEvent}</option>`;
 
@@ -2864,20 +1961,30 @@
                         'X-CSRF-TOKEN': getCsrfToken()
                     }
                 })
-                    .then(res => res.json())
+                    .then(res => {
+                        if (!res.ok) throw new Error('Could not load packages');
+                        return res.json();
+                    })
                     .then(levels => {
                         levelSelect.innerHTML = `<option value="">${translations.selectLevel}</option>`;
                         levels.forEach(level => {
                             levelSelect.innerHTML += `<option value="${level.value}">${level.label}</option>`;
                         });
+                    })
+                    .catch(err => {
+                        console.error('Error loading packages:', err);
+                        classScheduleFeedback.textContent = translations.errorLoadingLevels;
+                        classScheduleFeedback.hidden = false;
                     });
             }
 
             // When level changes, load available classes
             levelSelect.addEventListener('change', function () {
                 selectedLevel = this.value;
+                const requestId = ++classRequestId;
+                selectedClassSchedule.value = '';
+                classScheduleFeedback.hidden = true;
                 if (!selectedLevel) {
-                    classOptions.style.display = 'none';
                     return;
                 }
 
@@ -2887,15 +1994,26 @@
                         'X-CSRF-TOKEN': getCsrfToken()
                     }
                 })
-                    .then(res => res.json())
+                    .then(res => {
+                        if (!res.ok) throw new Error('Could not load classes');
+                        return res.json();
+                    })
                     .then(classes => {
+                        if (requestId !== classRequestId) return;
                         if (classes.length === 0) {
-                            selectedClassSchedule.value = '';
+                            classScheduleFeedback.textContent = translations.noClassesAvailable;
+                            classScheduleFeedback.hidden = false;
                             return;
                         }
 
                         // Auto-select the first (or only) class for this level
                         selectedClassSchedule.value = classes[0].id;
+                    })
+                    .catch(err => {
+                        if (requestId !== classRequestId) return;
+                        console.error('Error loading classes:', err);
+                        classScheduleFeedback.textContent = translations.errorLoadingClasses;
+                        classScheduleFeedback.hidden = false;
                     });
             });
 
@@ -3060,12 +2178,10 @@
                             }).then(() => {
                                 this.reset();
                                 levelSelect.selectedIndex = 0;
-                                timeSlots.style.display = 'none';
                                 selectedClassSchedule.value = '';
-                                if (calendarInstance) {
-                                    calendarInstance.destroy();
-                                    calendarInstance = null;
-                                }
+                                selectedLevel = null;
+                                classRequestId++;
+                                classScheduleFeedback.hidden = true;
                             });
                         } else {
                             throw new Error(data.message || translations.somethingWentWrong);
@@ -3150,51 +2266,22 @@
             }
         });
 
-        // Events Form Toggle
         document.addEventListener('DOMContentLoaded', function () {
-            const toggleBtn = document.getElementById('eventsToggleBtn');
-            const formContainer = document.getElementById('eventsFormContainer');
-            const toggleIcon = document.getElementById('eventsToggleIcon');
-            const wrapper = document.getElementById('eventsFormWrapper');
-            let isOpen = false;
+            const toggles = [
+                document.getElementById('eventsToggleBtn'),
+                document.getElementById('classesToggleBtn')
+            ];
 
-            toggleBtn.addEventListener('click', function () {
-                isOpen = !isOpen;
-                if (isOpen) {
-                    formContainer.style.display = 'block';
-                    formContainer.style.maxHeight = '2000px';
-                    wrapper.style.padding = '30px';
-                    toggleIcon.style.transform = 'rotate(180deg)';
-                } else {
-                    formContainer.style.display = 'none';
-                    formContainer.style.maxHeight = '0';
-                    wrapper.style.padding = '15px';
-                    toggleIcon.style.transform = 'rotate(0deg)';
-                }
-            });
-        });
-
-        // Classes Form Toggle
-        document.addEventListener('DOMContentLoaded', function () {
-            const toggleBtn = document.getElementById('classesToggleBtn');
-            const formContainer = document.getElementById('classesFormContainer');
-            const toggleIcon = document.getElementById('classesToggleIcon');
-            const wrapper = document.getElementById('classesFormWrapper');
-            let isOpen = false;
-
-            toggleBtn.addEventListener('click', function () {
-                isOpen = !isOpen;
-                if (isOpen) {
-                    formContainer.style.display = 'block';
-                    formContainer.style.maxHeight = '2000px';
-                    wrapper.style.padding = '30px';
-                    toggleIcon.style.transform = 'rotate(180deg)';
-                } else {
-                    formContainer.style.display = 'none';
-                    formContainer.style.maxHeight = '0';
-                    wrapper.style.padding = '15px';
-                    toggleIcon.style.transform = 'rotate(0deg)';
-                }
+            toggles.forEach(function (toggle) {
+                toggle.addEventListener('click', function () {
+                    const shouldOpen = toggle.getAttribute('aria-expanded') !== 'true';
+                    toggles.forEach(function (item) {
+                        const open = item === toggle && shouldOpen;
+                        item.setAttribute('aria-expanded', String(open));
+                        document.getElementById(item.getAttribute('aria-controls')).hidden = !open;
+                        item.closest('.session-card').classList.toggle('is-open', open);
+                    });
+                });
             });
         });
     </script>

@@ -36,6 +36,16 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('plugins/OwlCarousel2-2.2.1/animate.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/main_styles.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/responsive.css') }}">
+@isset($homeHeader)
+<link rel="stylesheet" href="{{ asset('styles/home-header.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/home-hero.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/community-plans.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/home-instructor.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/home-registration.css') }}">
+@endisset
+@isset($communityRegistration)
+<link rel="stylesheet" href="{{ asset('styles/community-register.css') }}">
+@endisset
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">

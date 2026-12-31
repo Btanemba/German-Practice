@@ -1,220 +1,155 @@
-@include('layouts.nav')
+@include('layouts.nav', ['communityRegistration' => true])
 <div class="super_container">
-    <section class="hero-section" style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.8)), url('/images/index_background.jpg'); background-size: cover; background-position: center; min-height: 40vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 20px; margin-top: 0;">
-        <div class="container text-center text-white" style="z-index:2;">
-            <h1 class="mb-3" style="font-size:clamp(2.2rem,4vw,3.5rem); font-weight:700; background: linear-gradient(45deg, #fff, #e0e7ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Join Our Community</h1>
-            <p style="font-size:1.2rem; opacity:0.95;">Become part of a supportive, fun, and engaging German learning community!</p>
-        </div>
-    </section>
+    <main class="community-registration">
+        <div class="community-registration-inner">
+            <header class="community-registration-header">
+                <a class="community-registration-brand" href="/">
+                    <img src="{{ asset('images/logo2.jpg') }}" alt="">
+                    <span>sprach<span>raum</span></span>
+                </a>
+                <a class="community-registration-back" href="/"><span aria-hidden="true">&larr;</span> {{ __('messages.community_register_back') }}</a>
+            </header>
 
-    <section class="py-5" style="background: linear-gradient(135deg, #f0f9ff, #e0f2fe); min-height: 60vh;">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-7">
-                    <div class="card shadow-lg border-0 rounded-4 p-4">
-                        <h3 class="mb-4 text-center" style="color:#1de9b6; font-weight:700;">Register & Join</h3>
-                        <form method="POST" action="{{ route('community.register.submit') }}" class="modern-register-form">
-                            @csrf
-                            <div class="row g-4">
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="first_name" class="form-control" id="firstName" placeholder="First Name" required>
-                                        <label for="firstName">First Name</label>
-                                    </div>
+            <div class="community-registration-layout">
+                <aside class="community-registration-intro">
+                    <span class="community-registration-eyebrow">{{ __('messages.community_register_eyebrow') }}</span>
+                    <h1>{{ __('messages.community_register_title') }} <span>{{ __('messages.community_register_title_accent') }}</span></h1>
+                    <p>{{ __('messages.community_register_intro') }}</p>
+                    <div class="community-registration-benefits">
+                        <div><i class="fa fa-comments-o" aria-hidden="true"></i><span>{{ __('messages.community_meetups') }}</span></div>
+                        <div><i class="fa fa-book" aria-hidden="true"></i><span>{{ __('messages.community_materials') }}</span></div>
+                        <div><i class="fa fa-heart-o" aria-hidden="true"></i><span>{{ __('messages.community_peer_network') }}</span></div>
+                    </div>
+                    <div class="community-registration-info">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i>
+                        <p>{{ __('messages.community_register_payment_info') }}</p>
+                    </div>
+                </aside>
+
+                <section class="community-registration-card" aria-labelledby="registration-form-title">
+                    <div class="community-registration-card-heading">
+                        <span class="community-registration-card-icon"><i class="fa fa-user-plus" aria-hidden="true"></i></span>
+                        <div>
+                            <h2 id="registration-form-title">{{ __('messages.community_register_form_title') }}</h2>
+                            <p>{{ __('messages.community_register_form_intro') }}</p>
+                        </div>
+                    </div>
+
+                    @if(session('success'))
+                        <div class="community-registration-alert community-registration-alert-success" role="status">{{ session('success') }}</div>
+                    @endif
+                    @if($errors->any())
+                        <div class="community-registration-alert community-registration-alert-error" role="alert">
+                            <strong>{{ __('messages.community_register_errors') }}</strong>
+                            <ul>
+                                @foreach($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form method="POST" action="{{ route('community.register.submit') }}" class="community-registration-form">
+                        @csrf
+                        <fieldset>
+                            <legend>{{ __('messages.community_register_personal') }}</legend>
+                            <div class="community-registration-fields">
+                                <div class="community-registration-field">
+                                    <label for="firstName">{{ __('messages.first_name') }} <span aria-hidden="true">*</span></label>
+                                    <input type="text" name="first_name" id="firstName" value="{{ old('first_name') }}" autocomplete="given-name" required>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="last_name" class="form-control" id="lastName" placeholder="Last Name" required>
-                                        <label for="lastName">Last Name</label>
-                                    </div>
+                                <div class="community-registration-field">
+                                    <label for="lastName">{{ __('messages.last_name') }} <span aria-hidden="true">*</span></label>
+                                    <input type="text" name="last_name" id="lastName" value="{{ old('last_name') }}" autocomplete="family-name" required>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="email" name="email" class="form-control" id="email" placeholder="Email" required>
-                                        <label for="email">Email</label>
-                                    </div>
+                                <div class="community-registration-field">
+                                    <label for="email">{{ __('messages.email_address') }} <span aria-hidden="true">*</span></label>
+                                    <input type="email" name="email" id="email" value="{{ old('email') }}" autocomplete="email" required>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="phone_number" class="form-control" id="phone" placeholder="Phone Number">
-                                        <label for="phone">Phone Number (Whatsapp)</label>
-                                    </div>
+                                <div class="community-registration-field">
+                                    <label for="phone">{{ __('messages.community_register_phone') }} <small>{{ __('messages.community_register_optional') }}</small></label>
+                                    <input type="text" name="phone_number" id="phone" value="{{ old('phone_number') }}" autocomplete="tel">
                                 </div>
-                                <div class="col-md-2">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="postal_code" class="form-control" id="postal" placeholder="Postal Code">
-                                        <label for="postal">Postal</label>
-                                    </div>
+                                <div class="community-registration-field">
+                                    <label for="gender">{{ __('messages.community_register_gender') }} <span aria-hidden="true">*</span></label>
+                                    <select name="gender" id="gender" required>
+                                        <option value="">{{ __('messages.community_register_select_gender') }}</option>
+                                        <option value="Male" @selected(old('gender') == 'Male')>{{ __('messages.community_register_male') }}</option>
+                                        <option value="Female" @selected(old('gender') == 'Female')>{{ __('messages.community_register_female') }}</option>
+                                        <option value="Other" @selected(old('gender') == 'Other')>{{ __('messages.community_register_other') }}</option>
+                                    </select>
                                 </div>
-                                <div class="col-md-4">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="address" class="form-control" id="address" placeholder="Address">
-                                        <label for="address">Address</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="house_number" class="form-control" id="house" placeholder="House Number">
-                                        <label for="house">House</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="city" class="form-control" id="city" placeholder="City">
-                                        <label for="city">City</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-2">
-                                    <div class="form-floating mb-3">
-                                        <input type="text" name="country" class="form-control" id="country" placeholder="Country">
-                                        <label for="country">Country</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <select name="gender" class="form-select" id="gender" required>
-                                            <option value="" selected>Select Gender</option>
-                                            <option value="Male">Male</option>
-                                            <option value="Female">Female</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                        <label for="gender">Gender</label>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-floating mb-3">
-                                        <input type="date" name="date_of_birth" class="form-control" id="dob" placeholder="Date of Birth">
-                                        <label for="dob">Date of Birth</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <div class="form-floating mb-4">
-                                        <select name="subscription_model" class="form-select" id="subscription" required>
-                                            <option value="" selected>Select Subscription</option>
-                                            <option value="1_month">Monthly (€10)</option>
-                                            <option value="3_month">3 Months (€25)</option>
-                                            <option value="6_month">6 Months (€50)</option>
-                                            <option value="1_year">Yearly (€105)</option>
-                                        </select>
-                                        <label for="subscription">Subscription</label>
-                                    </div>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-success w-100 py-2 stylish-btn">
-                                        Register & Join
-                                    </button>
+                                <div class="community-registration-field">
+                                    <label for="dob">{{ __('messages.community_register_dob') }} <small>{{ __('messages.community_register_optional') }}</small></label>
+                                    <input type="date" name="date_of_birth" id="dob" value="{{ old('date_of_birth') }}" autocomplete="bday">
                                 </div>
                             </div>
-                            @if(session('success'))
-                                <div class="alert alert-success mt-3">{{ session('success') }}</div>
-                                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                <script>
-                                    document.addEventListener('DOMContentLoaded', function() {
-                                        Swal.fire({
-                                            icon: 'success',
-                                            title: 'Registration Successful!',
-                                            text: 'Thank you for registering. Please check your email for confirmation.',
-                                            confirmButtonColor: '#1de9b6',
-                                            confirmButtonText: 'OK'
-                                        }).then(function() {
-                                            window.location.href = '/';
-                                        });
-                                    });
-                                </script>
-                            @endif
-                            @if($errors->any())
-                                <div class="alert alert-danger mt-3">
-                                    <ul class="mb-0">
-                                        @foreach($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>{{ __('messages.community_register_address_heading') }} <small>{{ __('messages.community_register_optional') }}</small></legend>
+                            <div class="community-registration-fields">
+                                <div class="community-registration-field">
+                                    <label for="address">{{ __('messages.community_register_address') }}</label>
+                                    <input type="text" name="address" id="address" value="{{ old('address') }}" autocomplete="address-line1">
                                 </div>
-                            @endif
-                            @if($errors->has('email'))
-                                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                <script>
-                                    document.addEventListener('DOMContentLoaded', function() {
-                                        Swal.fire({
-                                            icon: 'error',
-                                            title: 'Duplicate Email',
-                                            text: '{{ $errors->first('email') }}',
-                                            confirmButtonColor: '#ef4444',
-                                            confirmButtonText: 'OK'
-                                        });
-                                    });
-                                </script>
-                            @endif
-                            @if($errors->has('phone_number'))
-                                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-                                <script>
-                                    document.addEventListener('DOMContentLoaded', function() {
-                                        Swal.fire({
-                                            icon: 'error',
-                                            title: 'Duplicate Phone Number',
-                                            text: '{{ $errors->first('phone_number') }}',
-                                            confirmButtonColor: '#ef4444',
-                                            confirmButtonText: 'OK'
-                                        });
-                                    });
-                                </script>
-                            @endif
-                        </form>
-                    </div>
-                </div>
+                                <div class="community-registration-field">
+                                    <label for="house">{{ __('messages.community_register_house') }}</label>
+                                    <input type="text" name="house_number" id="house" value="{{ old('house_number') }}" autocomplete="address-line2">
+                                </div>
+                                <div class="community-registration-field">
+                                    <label for="postal">{{ __('messages.community_register_postal') }}</label>
+                                    <input type="text" name="postal_code" id="postal" value="{{ old('postal_code') }}" autocomplete="postal-code">
+                                </div>
+                                <div class="community-registration-field">
+                                    <label for="city">{{ __('messages.city') }}</label>
+                                    <input type="text" name="city" id="city" value="{{ old('city') }}" autocomplete="address-level2">
+                                </div>
+                                <div class="community-registration-field community-registration-field-full">
+                                    <label for="country">{{ __('messages.community_register_country') }}</label>
+                                    <input type="text" name="country" id="country" value="{{ old('country') }}" autocomplete="country-name">
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset>
+                            <legend>{{ __('messages.community_register_membership') }}</legend>
+                            <div class="community-registration-field">
+                                <label for="subscription">{{ __('messages.community_register_subscription') }} <span aria-hidden="true">*</span></label>
+                                <select name="subscription_model" id="subscription" required>
+                                    <option value="">{{ __('messages.community_register_select_plan') }}</option>
+                                    <option value="1_month" @selected(old('subscription_model') == '1_month')>{{ __('messages.community_register_monthly') }} (€10)</option>
+                                    <option value="3_month" @selected(old('subscription_model') == '3_month')>{{ __('messages.community_three_months') }} (€25)</option>
+                                    <option value="6_month" @selected(old('subscription_model') == '6_month')>{{ __('messages.community_six_months') }} (€50)</option>
+                                    <option value="1_year" @selected(old('subscription_model') == '1_year')>{{ __('messages.community_one_year') }} (€105)</option>
+                                </select>
+                            </div>
+                        </fieldset>
+
+                        <button class="community-registration-submit" type="submit">{{ __('messages.community_register_submit') }} <span aria-hidden="true">&rarr;</span></button>
+                        <p class="community-registration-required">{{ __('messages.community_register_required') }}</p>
+                    </form>
+                </section>
             </div>
         </div>
-    </section>
+    </main>
 
     @include('components.chat-widget')
     @include('layouts.footer')
 </div>
 
-<style>
-    .modern-register-form .form-control,
-    .modern-register-form .form-select {
-        border-radius: 1rem;
-        border: 1.5px solid #e0e7ef;
-        background: #f8fafc;
-        font-size: 1.08rem;
-        box-shadow: 0 2px 8px rgba(59,130,246,0.04);
-        transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .modern-register-form .form-control:focus,
-    .modern-register-form .form-select:focus {
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 2px rgba(59,130,246,0.10);
-        background: #fff;
-    }
-    .modern-register-form .form-floating > label {
-        color: #94a3b8;
-        font-weight: 500;
-        left: 1rem;
-    }
-    .modern-register-form .form-floating > .form-control:focus ~ label,
-    .modern-register-form .form-floating > .form-control:not(:placeholder-shown) ~ label,
-    .modern-register-form .form-floating > .form-select:focus ~ label,
-    .modern-register-form .form-floating > .form-select:not([value=""]) ~ label {
-        color: #3b82f6;
-        font-weight: 600;
-    }
-    .modern-register-form .form-floating {
-        position: relative;
-    }
-    .stylish-btn {
-        background: linear-gradient(90deg, #1de9b6 60%, #06b6d4 100%) !important;
-        font-weight: bold;
-        font-size: 1.15rem;
-        border-radius: 1rem;
-        box-shadow: 0 4px 18px rgba(30,233,182,0.13);
-        border: none;
-        transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
-    }
-    .stylish-btn:hover {
-        background: linear-gradient(90deg, #06b6d4 60%, #1de9b6 100%) !important;
-        box-shadow: 0 8px 32px rgba(59,130,246,0.13);
-        transform: translateY(-2px) scale(1.01);
-    }
-</style>
-
-
+@if(session('success'))
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                icon: 'success',
+                title: @json(__('messages.community_register_success_title')),
+                text: @json(__('messages.community_register_success_message')),
+                confirmButtonColor: '#2f70dc',
+                confirmButtonText: 'OK'
+            }).then(function () {
+                window.location.href = '/';
+            });
+        });
+    </script>
+@endif

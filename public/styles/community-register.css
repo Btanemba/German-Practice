@@ -1,0 +1,387 @@
+.community-registration {
+    min-height: 100vh;
+    padding: 28px 24px 96px;
+    background: radial-gradient(circle at 8% 18%, #e0eeff, transparent 30%),
+        linear-gradient(135deg, #f8fbff, #eef5ff);
+}
+
+.community-registration-inner {
+    width: min(100%, 1280px);
+    margin: 0 auto;
+}
+
+.community-registration-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 65px;
+}
+
+.community-registration-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #172d50;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    text-decoration: none !important;
+}
+
+.community-registration-brand > span > span {
+    color: #3478e5;
+}
+
+.community-registration-brand img {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e3ebf7;
+    border-radius: 13px;
+    background: #fff;
+    object-fit: contain;
+}
+
+.community-registration-back {
+    color: #526d92;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.community-registration-back:hover {
+    color: #2f70dc;
+}
+
+.community-registration-back span {
+    margin-right: 5px;
+    font-size: 18px;
+}
+
+.community-registration-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(40px, 7vw, 100px);
+}
+
+.community-registration-intro {
+    position: sticky;
+    top: 40px;
+    padding-top: 20px;
+}
+
+.community-registration-eyebrow {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #d5e5fb;
+    border-radius: 999px;
+    background: #fff;
+    color: #3464ae;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.super_container .community-registration-intro h1 {
+    margin: 24px 0 18px;
+    color: #172d50;
+    font-size: clamp(38px, 4vw, 57px);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+}
+
+.community-registration-intro h1 span {
+    display: block;
+    color: #3478e5;
+}
+
+.super_container .community-registration-intro > p {
+    max-width: 430px;
+    margin: 0;
+    color: #637591;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.community-registration-benefits {
+    display: grid;
+    gap: 16px;
+    margin-top: 38px;
+}
+
+.community-registration-benefits > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #48617f;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.community-registration-benefits i {
+    display: grid;
+    flex: 0 0 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #dceafa;
+    border-radius: 12px;
+    background: #fff;
+    color: #3478e5;
+    font-size: 15px;
+}
+
+.community-registration-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 430px;
+    margin-top: 38px;
+    padding: 17px;
+    border: 1px solid #dce9f8;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #4a77b8;
+}
+
+.community-registration-info i {
+    margin-top: 3px;
+}
+
+.super_container .community-registration-info p {
+    margin: 0;
+    color: #667b97;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.community-registration-card {
+    min-width: 0;
+    padding: clamp(24px, 3.8vw, 45px);
+    border: 1px solid #e5edf8;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(49, 84, 134, 0.1);
+}
+
+.community-registration-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.community-registration-card-icon {
+    display: grid;
+    flex: 0 0 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 15px;
+    background: #eaf3ff;
+    color: #3478e5;
+    font-size: 19px;
+}
+
+.super_container .community-registration-card-heading h2 {
+    margin: 0 0 4px;
+    color: #1c3455;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.super_container .community-registration-card-heading p {
+    margin: 0;
+    color: #8290a5;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.community-registration-alert {
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.community-registration-alert-success {
+    border: 1px solid #b8e4d2;
+    background: #effbf5;
+    color: #166c4e;
+}
+
+.community-registration-alert-error {
+    border: 1px solid #f3c7c7;
+    background: #fff4f4;
+    color: #9c3434;
+}
+
+.community-registration-alert ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.community-registration-form fieldset {
+    min-width: 0;
+    margin: 0 0 28px;
+    padding: 0;
+    border: 0;
+}
+
+.community-registration-form legend {
+    width: 100%;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf2f8;
+    color: #334d6e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.community-registration-form legend small,
+.community-registration-field label small {
+    color: #8a9ab1;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.community-registration-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 16px;
+}
+
+.community-registration-field-full {
+    grid-column: 1 / -1;
+}
+
+.community-registration-field label {
+    display: block;
+    margin: 0 0 7px;
+    color: #4c607a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.community-registration-field label > span {
+    color: #d65b66;
+}
+
+.community-registration-field input,
+.community-registration-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #dce5f1;
+    border-radius: 10px;
+    background: #fbfcfe;
+    color: #263d5e;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.community-registration-field select {
+    cursor: pointer;
+}
+
+.community-registration-field input:focus,
+.community-registration-field select:focus {
+    outline: none;
+    border-color: #6fa2ed;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(65, 126, 223, 0.14);
+}
+
+.community-registration-submit {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 11px;
+    background: #2f70dc;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(47, 112, 220, 0.22);
+}
+
+.community-registration-submit:hover {
+    background: #255fbe;
+}
+
+.community-registration-submit span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.community-registration-submit:focus-visible,
+.community-registration-header a:focus-visible {
+    outline: 3px solid #78a8f4;
+    outline-offset: 3px;
+}
+
+.super_container .community-registration-required {
+    margin: 12px 0 0;
+    color: #8797ac;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 991px) {
+    .community-registration-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .community-registration-intro {
+        position: static;
+        padding: 0;
+    }
+
+    .community-registration-header {
+        margin-bottom: 48px;
+    }
+}
+
+@media (max-width: 480px) {
+    .community-registration {
+        padding: 20px 16px 70px;
+    }
+
+    .community-registration-header {
+        margin-bottom: 38px;
+    }
+
+    .community-registration-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .community-registration-field-full {
+        grid-column: auto;
+    }
+
+    .community-registration-card {
+        padding: 24px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .community-registration-field input,
+    .community-registration-field select {
+        transition: none;
+    }
+}

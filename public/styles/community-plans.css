@@ -1,0 +1,275 @@
+.community-plans {
+    padding: 100px 24px 110px;
+    background: radial-gradient(circle at 85% 15%, rgba(63, 117, 207, 0.22), transparent 34%),
+        #14243c;
+}
+
+.community-plans-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.community-plans-heading {
+    max-width: 650px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.community-plans-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #86c3ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.super_container .community-plans-heading h2 {
+    margin: 0 0 14px;
+    color: #fff;
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.super_container .community-plans-heading p {
+    margin: 0;
+    color: #bbcae0;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.community-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.community-plan {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(28px, 3.5vw, 42px);
+    border: 1px solid #e6edf7;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 22px 65px rgba(5, 15, 33, 0.16);
+}
+
+.community-plan-paid {
+    border-color: #b8d3fb;
+    background: linear-gradient(155deg, #f8fbff, #edf5ff);
+}
+
+.community-plan-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.community-plan-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border-radius: 15px;
+    background: #eff5fd;
+    color: #4174c4;
+    font-size: 20px;
+}
+
+.community-plan-paid .community-plan-icon {
+    background: #dceaff;
+    color: #2f70dc;
+}
+
+.community-plan-badge {
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #f0f3f8;
+    color: #65758d;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.community-plan-paid .community-plan-badge {
+    background: #dceaff;
+    color: #285db5;
+}
+
+.super_container .community-plan h3 {
+    margin: 0 0 8px;
+    color: #1a304f;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.super_container .community-plan-description,
+.super_container .community-plan-note {
+    margin: 0;
+    color: #64758e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.community-plan-price {
+    margin-top: 26px;
+    color: #172f53;
+    font-size: 37px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.2;
+}
+
+.community-plan-price span {
+    color: #718198;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: normal;
+}
+
+.super_container .community-plan-note {
+    min-height: 22px;
+    margin-top: 5px;
+}
+
+.community-plan-divider {
+    height: 1px;
+    margin: 26px 0;
+    background: #e2ebf5;
+}
+
+.super_container .community-plan-list-title {
+    margin: 0 0 16px;
+    color: #2c4363;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.community-plan-features {
+    display: grid;
+    gap: 13px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+}
+
+.community-plan-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #526882;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.community-plan-features i {
+    display: grid;
+    flex: 0 0 20px;
+    height: 20px;
+    place-items: center;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #e0f6ee;
+    color: #138360;
+    font-size: 9px;
+}
+
+.community-plan-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: auto 0 22px;
+}
+
+.community-plan-options span {
+    padding: 10px 6px;
+    border: 1px solid #dce9f9;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #6a7c95;
+    font-size: 10px;
+    text-align: center;
+}
+
+.community-plan-options strong {
+    display: block;
+    margin-top: 3px;
+    color: #26476f;
+    font-size: 14px;
+}
+
+.community-plan .community-plan-button {
+    display: flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding: 13px 17px;
+    border: 1px solid #d5e2f2;
+    border-radius: 11px;
+    color: #315d9f;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 180ms ease, transform 180ms ease;
+}
+
+.community-plan .community-plan-button-primary {
+    border-color: #2f70dc;
+    background: #2f70dc;
+    color: #fff;
+}
+
+.community-plan .community-plan-button:hover {
+    transform: translateY(-2px);
+}
+
+.community-plan .community-plan-button-secondary:hover {
+    background: #f2f7ff;
+}
+
+.community-plan .community-plan-button-primary:hover {
+    background: #245dbd;
+}
+
+.community-plan .community-plan-button:focus-visible {
+    outline: 3px solid #78a8f4;
+    outline-offset: 3px;
+}
+
+.community-plan-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+@media (max-width: 767px) {
+    .community-plans {
+        padding: 70px 20px 80px;
+    }
+
+    .community-plans-heading {
+        margin-bottom: 32px;
+    }
+
+    .community-plan-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .community-plan .community-plan-button {
+        transition: none;
+    }
+}

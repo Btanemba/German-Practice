@@ -1,0 +1,392 @@
+.session-registration {
+    padding: 92px 24px 100px;
+    background: linear-gradient(135deg, #f7faff, #edf5fd);
+}
+
+.session-registration-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.session-registration-heading {
+    max-width: 900px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.session-registration-eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: #3871c3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.super_container .session-registration-heading h2 {
+    margin: 0 0 12px;
+    color: #172d50;
+    font-size: clamp(32px, 3.8vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+}
+
+.super_container .session-registration-heading p {
+    margin: 0;
+    color: #637792;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.session-registration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+}
+
+.session-card {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e0eaf7;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 16px 42px rgba(51, 83, 129, 0.07);
+}
+
+.session-card::before {
+    position: absolute;
+    top: 0;
+    left: 32px;
+    width: 52px;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: #38ad89;
+    content: "";
+}
+
+.session-card-class::before {
+    background: #538de9;
+}
+
+.session-card.is-open {
+    border-color: #b6d2fb;
+    box-shadow: 0 20px 48px rgba(51, 99, 164, 0.12);
+}
+
+.session-card-toggle {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    width: 100%;
+    align-items: start;
+    gap: 24px;
+    padding: 34px 32px 28px;
+    border: 0;
+    background: radial-gradient(circle at 100% 0, #eaf9f4, transparent 48%);
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.session-card-toggle:focus-visible {
+    position: relative;
+    outline: 3px solid #78a8f4;
+    outline-offset: -4px;
+}
+
+.session-card-class .session-card-toggle {
+    background: radial-gradient(circle at 100% 0, #e9f2ff, transparent 48%);
+}
+
+.session-card-icon {
+    display: grid;
+    width: 92px;
+    height: 92px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 25px;
+    box-shadow: 0 10px 24px rgba(50, 95, 140, 0.08);
+    transform: rotate(5deg);
+}
+
+.session-card-icon svg {
+    width: 45px;
+    height: 45px;
+}
+
+.session-card-icon-event {
+    background: #d9f3e9;
+    color: #168765;
+}
+
+.session-card-icon-class {
+    background: #dceaff;
+    color: #3478d6;
+}
+
+.session-card-heading {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.session-card-kicker {
+    color: #25866b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.session-card-class .session-card-kicker {
+    color: #4176c3;
+}
+
+.session-card-title {
+    color: #1d3659;
+    font-size: clamp(20px, 2vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+}
+
+.session-card-description {
+    max-width: 340px;
+    color: #667b96;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.session-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    color: #197e61;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.session-card-class .session-card-action {
+    color: #356fc6;
+}
+
+.session-action-open {
+    display: none;
+}
+
+.session-card-toggle[aria-expanded="true"] .session-action-closed {
+    display: none;
+}
+
+.session-card-toggle[aria-expanded="true"] .session-action-open {
+    display: inline;
+}
+
+.session-card-chevron {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e4f6ef;
+    font-size: 15px;
+    line-height: 1;
+    transition: transform 180ms ease, background 180ms ease;
+}
+
+.session-card-class .session-card-chevron {
+    background: #e8f1ff;
+}
+
+.session-card-toggle[aria-expanded="true"] .session-card-chevron {
+    transform: rotate(180deg);
+}
+
+.session-form-panel {
+    padding: 0 28px 28px;
+}
+
+.session-form-panel[hidden],
+.session-feedback[hidden] {
+    display: none;
+}
+
+.session-form-panel form {
+    padding-top: 23px;
+    border-top: 1px solid #eaf0f8;
+}
+
+.session-form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.session-field-wide {
+    grid-column: 1 / -1;
+}
+
+.session-field label {
+    display: block;
+    margin: 0 0 7px;
+    color: #4c607a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.session-field label > span {
+    color: #d65b66;
+}
+
+.session-field label small {
+    color: #8a9ab1;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.session-field input,
+.session-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    padding: 0 13px;
+    border: 1px solid #dce5f1;
+    border-radius: 10px;
+    background: #fbfcfe;
+    color: #263d5e;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.session-field select {
+    cursor: pointer;
+}
+
+.session-field input:focus,
+.session-field select:focus {
+    outline: none;
+    border-color: #6fa2ed;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(65, 126, 223, 0.14);
+}
+
+.super_container .session-form-title {
+    margin: 25px 0 16px;
+    color: #334d6e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.super_container .session-feedback {
+    margin: 8px 0 0;
+    color: #a43838;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.session-submit {
+    display: flex;
+    width: 100%;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 11px;
+    background: #2f70dc;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(47, 112, 220, 0.2);
+}
+
+.session-submit:hover {
+    background: #255fbe;
+}
+
+.session-submit:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.session-submit:focus-visible {
+    outline: 3px solid #78a8f4;
+    outline-offset: 3px;
+}
+
+.session-submit > span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.super_container .session-required {
+    margin: 12px 0 0;
+    color: #8797ac;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 767px) {
+    .session-registration {
+        padding: 70px 20px 80px;
+    }
+
+    .session-registration-heading {
+        margin-bottom: 30px;
+    }
+
+    .session-registration-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 400px) {
+    .session-card-toggle {
+        grid-template-columns: minmax(0, 1fr) 58px;
+        gap: 12px;
+        padding: 28px 20px 24px;
+    }
+
+    .session-card-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+    }
+
+    .session-card-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .session-form-panel {
+        padding: 0 18px 22px;
+    }
+
+    .session-form-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .session-field-wide {
+        grid-column: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .session-card-chevron,
+    .session-field input,
+    .session-field select {
+        transition: none;
+    }
+}
