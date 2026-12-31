@@ -39,32 +39,59 @@ class CommunityMemberCrudController extends CrudController
      */
     protected function setupListOperation()
     {
+        CRUD::setListView('admin.community-members.list');
+        CRUD::removeButtonFromStack('show', 'line');
+        $filters = request()->validate([
+            'plan' => 'nullable|in:1_month,3_month,6_month,1_year',
+            'status' => 'nullable|in:active,upcoming,expired,incomplete',
+        ]);
+
+        if (! empty($filters['plan'])) {
+            $plans = [
+                '1_month' => ['1_month'],
+                '3_month' => ['3_month', '3_months'],
+                '6_month' => ['6_month', '6_months'],
+                '1_year' => ['1_year', '12_months'],
+            ];
+            CRUD::addClause('whereIn', 'subscription_model', $plans[$filters['plan']]);
+        }
+
+        if (! empty($filters['status'])) {
+            $today = today()->toDateString();
+            CRUD::addClause('where', function ($query) use ($filters, $today) {
+                if ($filters['status'] === 'incomplete') {
+                    $query->whereNull('subscription_begins')->orWhereNull('subscription_ends');
+                    return;
+                }
+
+                $query->whereNotNull('subscription_begins')->whereNotNull('subscription_ends');
+                if ($filters['status'] === 'expired') {
+                    $query->whereDate('subscription_ends', '<', $today);
+                } elseif ($filters['status'] === 'upcoming') {
+                    $query->whereDate('subscription_begins', '>', $today)
+                        ->whereDate('subscription_ends', '>=', $today);
+                } else {
+                    $query->whereDate('subscription_begins', '<=', $today)
+                        ->whereDate('subscription_ends', '>=', $today);
+                }
+            });
+        }
+
         //CRUD::setFromDb(); // set columns from db columns.
         CRUD::addColumn([
             'name' => 'first_name',
             'label' => 'First Name',
             'type' => 'text',
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-
-            ],
-
         ]);
           CRUD::addColumn([
             'name' => 'last_name',
             'label' => 'Last Name',
             'type' => 'text',
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-            ]
         ]);
          CRUD::addColumn([
             'name' => 'email',
             'label' => 'Email',
             'type' => 'text',
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-            ]
         ]);
         CRUD::addColumn([
             'name' => 'subscription_model',
@@ -73,32 +100,34 @@ class CommunityMemberCrudController extends CrudController
             'function' => function($entry) {
                 $labels = [
                     '1_month' => 'Monthly',
+                    '3_month' => 'Quarterly',
                     '3_months' => 'Quarterly',
+                    '6_month' => 'Semi-annually',
                     '6_months' => 'Semi-annually',
+                    '1_year' => 'Annually',
                     '12_months' => 'Annually',
                 ];
                 return $labels[$entry->subscription_model] ?? $entry->subscription_model;
             },
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-            ]
         ]);
 
          CRUD::addColumn([
             'name' => 'subscription_begins',
             'label' => 'Subscription Begins',
             'type' => 'date',
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-            ]
         ]);
          CRUD::addColumn([
             'name' => 'subscription_ends',
             'label' => 'Subscription Ends',
             'type' => 'date',
-            'wrapper' => [
-                'style' => 'font-weight: 600; color: #1f2937; font-size: 16px;'
-            ]
+        ]);
+        CRUD::addColumn([
+            'name' => 'subscription_status',
+            'label' => 'Status',
+            'type' => 'view',
+            'view' => 'admin.community-members.status',
+            'orderable' => false,
+            'searchLogic' => false,
         ]);
 
         /**
@@ -253,6 +282,7 @@ class CommunityMemberCrudController extends CrudController
     protected function setupUpdateOperation()
     {
         $this->setupCreateOperation();
+        CRUD::setEditView('admin.community-members.edit');
 
         // Make fields read-only during update
         $readOnlyFields = [
@@ -275,9 +305,6 @@ class CommunityMemberCrudController extends CrudController
                 'attributes' => [
                     'readonly' => 'readonly',
                     'disabled' => 'disabled'
-                ],
-                'wrapper' => [
-                    'style' => 'background-color: #cdced1;'
                 ]
             ]);
         }

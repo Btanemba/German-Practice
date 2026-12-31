@@ -1,0 +1,58 @@
+.admin-crud-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 24px 28px;
+    border: 1px solid #dfe7f3;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #dce5f2 100%);
+    color: #1f2937;
+}
+
+.admin-crud-page-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-crud-page-title h1 {
+    margin: 0 0 5px;
+    color: #1f2937;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 700;
+}
+
+.admin-crud-page-title p,
+.admin-crud-page-count {
+    margin: 0;
+    color: #53647b;
+}
+
+.admin-crud-page-icon {
+    display: grid;
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.admin-crud-page-count {
+    font-size: 0.875rem;
+}
+
+@media (max-width: 767px) {
+    .admin-crud-page-header {
+        padding: 20px;
+    }
+
+    .admin-crud-page-title {
+        align-items: flex-start;
+    }
+}

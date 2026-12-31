@@ -25,6 +25,8 @@ class PublicChatTest extends TestCase
             $table->id();
             $table->string('title');
         });
+        $migration = require database_path('migrations/2026_12_31_000000_create_job_listings_and_applications_tables.php');
+        $migration->up();
     }
 
     public function test_old_chat_widget_and_routes_are_removed(): void
@@ -46,11 +48,21 @@ class PublicChatTest extends TestCase
     {
         $embedUrl = 'https://embed.tawk.to/6b3661879c45964393cc251f/1kb66pudb';
 
-        foreach (['/', route('team'), route('community-guidelines'), route('community.register'), route('practice-materials.index')] as $url) {
+        foreach (['/', route('team'), route('jobs'), route('community-guidelines'), route('community.register'), route('practice-materials.index')] as $url) {
             $response = $this->get($url)->assertOk();
             $this->assertSame(1, substr_count($response->getContent(), $embedUrl), $url);
         }
 
         $this->assertStringNotContainsString($embedUrl, view('vendor.backpack.ui.inc.menu_items')->render());
+    }
+
+    public function test_home_navigation_links_to_jobs_in_both_languages(): void
+    {
+        foreach (['en', 'de'] as $locale) {
+            $response = $this->withSession(['locale' => $locale])->get('/')->assertOk();
+            $this->assertSame(1, preg_match('/<nav class="main_nav_contaner">.*?<\/nav>/s', $response->getContent(), $navigation));
+            $this->assertStringContainsString('href="'.route('jobs').'"', $navigation[0]);
+            $this->assertStringContainsString('>Jobs</a>', $navigation[0]);
+        }
     }
 }

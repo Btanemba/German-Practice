@@ -1,0 +1,50 @@
+[bp-section="crud-operation-list"] .btn-success {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+    font-weight: 600;
+}
+
+[bp-section="crud-operation-list"] .btn-success:hover {
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.35);
+}
+
+[bp-section="crud-operation-list"] #crudTable thead th {
+    border: 0;
+    background: linear-gradient(135deg, #1f2937, #374151);
+    color: #fff;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody td:first-child a {
+    font-weight: 600;
+    text-decoration: none;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody td:first-child a:hover {
+    text-decoration: underline;
+}
+
+[bp-section="crud-operation-list"] #crudTable .badge {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+[bp-section="crud-operation-list"] #crudTable .badge.bg-success {
+    background: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+[bp-section="crud-operation-list"] #crudTable .badge.bg-danger {
+    background: #fee2e2 !important;
+    color: #991b1b !important;
+}
+

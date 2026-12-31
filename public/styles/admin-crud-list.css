@@ -1,0 +1,61 @@
+[bp-section="crud-operation-list"] #datatable_search_stack .form-control {
+    min-height: 42px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+[bp-section="crud-operation-list"] #crudTable {
+    overflow: hidden;
+    border: 1px solid var(--tblr-border-color, #e5e9f2);
+    border-radius: 16px !important;
+    background: var(--tblr-bg-surface, #fff);
+    box-shadow: 0 12px 32px rgba(37, 49, 80, 0.06) !important;
+}
+
+[bp-section="crud-operation-list"] #crudTable thead th,
+[bp-section="crud-operation-list"] #crudTable tfoot th {
+    padding: 16px 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+[bp-section="crud-operation-list"] #crudTable tfoot {
+    display: none;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody td {
+    padding: 18px 14px;
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody tr:hover {
+    --tblr-table-accent-bg: rgba(99, 102, 241, 0.06);
+}
+
+[bp-section="crud-operation-list"] #crudTable [data-action-column] {
+    white-space: nowrap;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody td:last-child a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 3px 4px 3px 0;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: rgba(99, 102, 241, 0.08);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+[bp-section="crud-operation-list"] #crudTable tbody td:last-child a:hover {
+    background: rgba(99, 102, 241, 0.16);
+}
+
+@media (max-width: 767px) {
+    [bp-section="crud-operation-list"] #crudTable tbody td {
+        padding: 14px 10px;
+    }
+}

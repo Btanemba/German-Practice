@@ -1,23 +1,5 @@
-@include('layouts.nav', ['teamPage' => true])
-
-<header class="team-header">
-    <div class="team-header-inner">
-        <a class="team-brand" href="/" aria-label="Sprachraum - {{ __('messages.home') }}">
-            <img src="{{ asset('images/logo2.jpg') }}" alt="">
-            <span>sprach<span>raum</span></span>
-        </a>
-        <div class="team-header-actions">
-            <nav class="team-navigation" aria-label="{{ __('messages.team_navigation') }}">
-                <a href="/">{{ __('messages.home') }}</a>
-                <a href="{{ route('team') }}" aria-current="page">Team</a>
-            </nav>
-            <nav class="team-languages" aria-label="{{ __('messages.site_language') }}">
-                <a href="{{ route('language.switch', 'en') }}" lang="en" aria-label="English" @if(App::getLocale() === 'en') aria-current="true" @endif>EN</a>
-                <a href="{{ route('language.switch', 'de') }}" lang="de" aria-label="Deutsch" @if(App::getLocale() === 'de') aria-current="true" @endif>DE</a>
-            </nav>
-        </div>
-    </div>
-</header>
+@include('layouts.nav', ['teamPage' => true, 'publicHeader' => true])
+@include('components.public-header')
 
 <div class="super_container">
     <main>

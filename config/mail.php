@@ -15,6 +15,7 @@ return [
     */
 
     'default' => env('MAIL_MAILER', 'log'),
+    'job_application_notification_address' => env('JOB_APPLICATION_NOTIFICATION_EMAIL', 'sprachraum.connect@gmail.com'),
 
     /*
     |--------------------------------------------------------------------------

@@ -165,6 +165,7 @@
                                     <li><a href="#classes">{{ __('messages.events') }}</a></li>
                                     <li><a href="javascript:void(0);"
                                             class="contactUsBtn">{{ __('messages.contact') }}</a></li>
+                                    <li><a href="{{ route('jobs') }}">{{ __('messages.jobs') }}</a></li>
 
                                 </ul>
                             </nav>
@@ -710,35 +711,49 @@
     @include('components.home-reviews')
 
     <!-- Contact Modal (place before footer include) -->
-    <div id="contactModal" class="contact-modal"
-        style="display:none; position:fixed; inset:0; z-index:1050; align-items:center; justify-content:center; background:rgba(0,0,0,0.5);">
-        <div style="background:white; border-radius:12px; width:90%; max-width:600px; padding:24px; position:relative;">
-            <button id="closeContactModal"
-                style="position:absolute; right:12px; top:12px; background:none; border:none; font-size:1.25rem;">&times;</button>
-            <h4 style="margin-bottom:12px;">Contact Us</h4>
-            <form id="contactForm">
+    <div id="contactModal" class="contact-modal" aria-hidden="true">
+        <section class="contact-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle"
+            aria-describedby="contactModalDescription">
+            <button id="closeContactModal" class="contact-modal__close" type="button" aria-label="Close contact form">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="m5 5 10 10M15 5 5 15" />
+                </svg>
+            </button>
+            <div class="contact-modal__heading">
+                <span class="contact-modal__eyebrow">GET IN TOUCH</span>
+                <h2 id="contactModalTitle">Contact us</h2>
+                <p id="contactModalDescription">Have a question or an idea? Send us a message and we'll get back to you.</p>
+            </div>
+            <form id="contactForm" class="contact-form">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                <!-- changed: add classes, allow wrapping and min-width:0 so fields don't overflow on small screens -->
-                <div class="contact-row" style="display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap;">
-                    <input class="contact-input" name="first_name" placeholder="First name" required
-                        style="flex:1; min-width:0; padding:10px; border-radius:8px; border:1px solid #ddd;">
-                    <input class="contact-input" name="last_name" placeholder="Last name" required
-                        style="flex:1; min-width:0; padding:10px; border-radius:8px; border:1px solid #ddd;">
+                <div class="contact-form__row">
+                    <div class="contact-form__field">
+                        <label for="contactFirstName">First name</label>
+                        <input id="contactFirstName" name="first_name" autocomplete="given-name" placeholder="First name" required>
+                    </div>
+                    <div class="contact-form__field">
+                        <label for="contactLastName">Last name</label>
+                        <input id="contactLastName" name="last_name" autocomplete="family-name" placeholder="Last name" required>
+                    </div>
                 </div>
-                <div style="margin-bottom:12px;">
-                    <input name="email" type="email" placeholder="Email" required
-                        style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;">
+                <div class="contact-form__field">
+                    <label for="contactEmail">Email address</label>
+                    <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
                 </div>
-                <div style="margin-bottom:12px;">
-                    <textarea name="message" placeholder="Your request" required rows="5"
-                        style="width:100%; padding:10px; border-radius:8px; border:1px solid #ddd;"></textarea>
+                <div class="contact-form__field">
+                    <label for="contactMessage">How can we help?</label>
+                    <textarea id="contactMessage" name="message" placeholder="Tell us a little about your request..." required rows="5"></textarea>
                 </div>
-                <div style="text-align:right;">
-                    <button type="submit" id="contactSubmit"
-                        style="background:#3b82f6; color:white; padding:10px 18px; border-radius:8px; border:none;">Send</button>
+                <div class="contact-form__actions">
+                    <button type="submit" id="contactSubmit">
+                        <span>Send message</span>
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                            <path d="M4 10h12m-5-5 5 5-5 5" />
+                        </svg>
+                    </button>
                 </div>
             </form>
-        </div>
+        </section>
     </div>
 
     <script>
@@ -758,11 +773,19 @@
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
                     modal.style.display = 'flex';
+                    modal.setAttribute('aria-hidden', 'false');
                 });
             });
 
-            closeBtn?.addEventListener('click', () => modal.style.display = 'none');
-            modal?.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+            function closeContactModal() {
+                modal.style.display = 'none';
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            closeBtn?.addEventListener('click', closeContactModal);
+            modal?.addEventListener('click', (e) => {
+                if (e.target === modal) closeContactModal();
+            });
 
             form?.addEventListener('submit', function (e) {
                 e.preventDefault();
@@ -786,7 +809,7 @@
                             // requires SweetAlert2 already included in this page
                             Swal.fire({ title: 'Sent', text: data.message || 'Your message has been sent.', icon: 'success' });
                             form.reset();
-                            modal.style.display = 'none';
+                            closeContactModal();
                         } else {
                             Swal.fire({ title: 'Error', text: data.message || 'Unable to send. Try again.', icon: 'error' });
                         }
@@ -1445,6 +1468,244 @@
 
             .top_bar_social {
                 display: none !important;
+            }
+        }
+
+        .contact-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.64);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .contact-modal__dialog {
+            position: relative;
+            width: min(100%, 560px);
+            max-height: calc(100vh - 48px);
+            overflow-y: auto;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 24px;
+            background: #fff;
+            box-shadow: 0 30px 90px rgba(15, 23, 42, 0.3);
+            animation: contactModalEnter 180ms ease-out both;
+        }
+
+        .contact-modal__close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: grid;
+            width: 40px;
+            height: 40px;
+            place-items: center;
+            padding: 0;
+            border: 1px solid #e8edf4;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #64748b;
+            cursor: pointer;
+            transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+        }
+
+        .contact-modal__close:hover {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .contact-modal__close svg,
+        .contact-form__actions svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .contact-modal__heading {
+            padding-right: 40px;
+            margin-bottom: 28px;
+        }
+
+        .contact-modal__eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+        }
+
+        .contact-modal__heading h2 {
+            margin: 0 0 8px;
+            color: #0f172a;
+            font-size: clamp(26px, 5vw, 32px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+        }
+
+        .contact-modal__heading p {
+            max-width: 410px;
+            margin: 0;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .contact-form__row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .contact-form__field {
+            display: grid;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .contact-form__field label {
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .contact-form__field input,
+        .contact-form__field textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 13px 14px;
+            border: 1px solid #dbe2ea;
+            border-radius: 12px;
+            outline: none;
+            background: #fff;
+            color: #0f172a;
+            font: inherit;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        }
+
+        .contact-form__field input::placeholder,
+        .contact-form__field textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .contact-form__field input:hover,
+        .contact-form__field textarea:hover {
+            border-color: #b8c5d6;
+        }
+
+        .contact-form__field input:focus,
+        .contact-form__field textarea:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.13);
+        }
+
+        .contact-form__field textarea {
+            min-height: 132px;
+            resize: vertical;
+        }
+
+        .contact-form__actions {
+            display: flex;
+            justify-content: flex-end;
+            padding-top: 2px;
+        }
+
+        .contact-form__actions button {
+            display: inline-flex;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            transition: box-shadow 160ms ease, transform 160ms ease, opacity 160ms ease;
+        }
+
+        .contact-form__actions button:hover:not(:disabled) {
+            box-shadow: 0 11px 24px rgba(37, 99, 235, 0.3);
+            transform: translateY(-1px);
+        }
+
+        .contact-form__actions button:focus-visible,
+        .contact-modal__close:focus-visible {
+            outline: 3px solid rgba(59, 130, 246, 0.38);
+            outline-offset: 3px;
+        }
+
+        .contact-form__actions button:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+
+        @keyframes contactModalEnter {
+            from {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (max-width: 540px) {
+            .contact-modal {
+                align-items: flex-end;
+                padding: 12px;
+            }
+
+            .contact-modal__dialog {
+                width: 100%;
+                max-height: calc(100vh - 24px);
+                padding: 28px 22px;
+                border-radius: 20px;
+            }
+
+            .contact-modal__close {
+                top: 16px;
+                right: 16px;
+            }
+
+            .contact-modal__heading {
+                padding-right: 32px;
+            }
+
+            .contact-form__row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .contact-modal__dialog {
+                animation: none;
             }
         }
     </style>

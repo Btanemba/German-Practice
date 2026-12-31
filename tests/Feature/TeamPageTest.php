@@ -23,11 +23,12 @@ class TeamPageTest extends TestCase
 
     public function test_team_page_content_is_localized(): void
     {
-        $this->withSession(['locale' => 'de'])
+        $response = $this->withSession(['locale' => 'de'])
             ->get(route('team'))
             ->assertOk()
             ->assertSee('Unser Team')
-            ->assertSee('Unsere Mission')
-            ->assertSee('aria-label="Deutsch" aria-current="true"', false);
+            ->assertSee('Unsere Mission');
+
+        $this->assertMatchesRegularExpression('/aria-label="Deutsch"\s+aria-current="true"/', $response->getContent());
     }
 }

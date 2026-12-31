@@ -22,6 +22,8 @@ class ReviewCrudController extends CrudController
 
     public function setupListOperation()
     {
+        CRUD::setListView('admin.reviews.list');
+        CRUD::setResponsiveTable(false);
         CRUD::addColumn([
             'name' => 'first_name',
             'label' => 'First Name',
@@ -51,9 +53,12 @@ class ReviewCrudController extends CrudController
             'name' => 'is_approved',
             'label' => 'Status',
             'type' => 'boolean',
-            'closure' => function ($value, $row) {
-                return $row->is_approved ? '<span class="badge bg-success">Approved</span>' : '<span class="badge bg-warning">Pending</span>';
-            },
+            'options' => [0 => 'Pending', 1 => 'Approved'],
+            'wrapper' => [
+                'element' => 'span',
+                'class' => fn ($crud, $column, $entry, $relatedKey) =>
+                    $entry->is_approved ? 'review-status review-status--approved' : 'review-status review-status--pending',
+            ],
         ]);
 
         CRUD::addColumn([
@@ -65,6 +70,7 @@ class ReviewCrudController extends CrudController
 
     public function setupUpdateOperation()
     {
+        CRUD::setEditView('admin.reviews.edit');
         CRUD::setValidation([
             'first_name' => 'required|string|max:50',
             'last_name' => 'required|string|max:50',
@@ -78,6 +84,7 @@ class ReviewCrudController extends CrudController
             'label' => 'First Name',
             'type' => 'text',
             'disabled' => true,
+            'wrapper' => ['class' => 'form-group col-md-6'],
         ]);
 
         CRUD::addField([
@@ -85,6 +92,7 @@ class ReviewCrudController extends CrudController
             'label' => 'Last Name',
             'type' => 'text',
             'disabled' => true,
+            'wrapper' => ['class' => 'form-group col-md-6'],
         ]);
 
         CRUD::addField([
@@ -92,6 +100,7 @@ class ReviewCrudController extends CrudController
             'label' => 'Email',
             'type' => 'email',
             'disabled' => true,
+            'wrapper' => ['class' => 'form-group col-12'],
         ]);
 
         CRUD::addField([
@@ -99,12 +108,15 @@ class ReviewCrudController extends CrudController
             'label' => 'Review',
             'type' => 'textarea',
             'disabled' => true,
+            'attributes' => ['rows' => 6],
+            'wrapper' => ['class' => 'form-group col-12'],
         ]);
 
         CRUD::addField([
             'name' => 'is_approved',
             'label' => 'Approve',
             'type' => 'checkbox',
+            'wrapper' => ['class' => 'form-group col-12 review-approval'],
         ]);
     }
 

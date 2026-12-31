@@ -41,6 +41,7 @@ class SubscriberCrudController extends CrudController
      */
  protected function setupListOperation()
     {
+        CRUD::setListView('admin.subscribers.list');
           $this->crud->removeButton('show');
         $this->crud->removeButton('update');
         // Add a nice "Send Newsletter" button at the top

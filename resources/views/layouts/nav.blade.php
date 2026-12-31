@@ -54,6 +54,18 @@
 @isset($teamPage)
 <link rel="stylesheet" href="{{ asset('styles/team-page.css') }}">
 @endisset
+@isset($publicHeader)
+<link rel="stylesheet" href="{{ asset('styles/public-header.css') }}">
+@endisset
+@isset($communityGuidelinesPage)
+<link rel="stylesheet" href="{{ asset('styles/community-guidelines.css') }}">
+@endisset
+@isset($termsPage)
+<link rel="stylesheet" href="{{ asset('styles/terms-page.css') }}">
+@endisset
+@isset($jobsPage)
+<link rel="stylesheet" href="{{ asset('styles/jobs-page.css') }}">
+@endisset
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">

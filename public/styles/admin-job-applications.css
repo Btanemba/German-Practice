@@ -1,0 +1,26 @@
+[bp-section="crud-operation-list"] #crudTable thead th {
+    border: 0;
+    background: linear-gradient(135deg, #1f2937, #374151);
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+[bp-section="crud-operation-list"] #crudTable .dataTables_empty {
+    padding: 48px 20px;
+    color: var(--tblr-secondary-color, #68758a);
+}
+
+[bp-section="crud-operation-list"] #crudTable .job-application-cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(99, 102, 241, 0.08);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+[bp-section="crud-operation-list"] #crudTable .job-application-cv:hover {
+    background: rgba(99, 102, 241, 0.16);
+}

@@ -1,0 +1,77 @@
+[bp-section="crud-operation-list"] #crudTable thead th,
+[bp-section="crud-operation-list"] .dataTables_scrollHead thead th {
+    border: 0;
+    background: linear-gradient(135deg, #1f2937, #374151);
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+[bp-section="crud-operation-list"] .dataTables_scroll {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(37, 49, 80, 0.06);
+}
+
+.review-status {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.review-status--approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.review-status--pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.review-back-link {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+[bp-section="crud-operation-update"] .card {
+    border: 1px solid var(--tblr-border-color, #e5e9f2);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(37, 49, 80, 0.06);
+}
+
+[bp-section="crud-operation-update"] .card-body {
+    padding: 28px;
+    row-gap: 20px;
+}
+
+[bp-section="crud-operation-update"] label {
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+[bp-section="crud-operation-update"] .form-control {
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+[bp-section="crud-operation-update"] textarea {
+    resize: vertical;
+}
+
+[bp-section="crud-operation-update"] .review-approval {
+    padding-top: 18px;
+    border-top: 1px solid var(--tblr-border-color, #e5e9f2);
+}
+
+[bp-section="crud-operation-update"] #saveActions .btn {
+    min-height: 42px;
+    border-radius: 10px;
+}
+
+@media (max-width: 767px) {
+    [bp-section="crud-operation-update"] .card-body {
+        padding: 20px;
+    }
+}

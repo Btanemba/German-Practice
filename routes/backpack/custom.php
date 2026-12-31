@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ClassScheduleCrudController;
 use App\Http\Controllers\Admin\RegistrationCrudController;
 use App\Http\Controllers\Admin\PracticeMaterialCrudController;
 use App\Http\Controllers\Admin\ReviewCrudController;
+use App\Http\Controllers\Admin\JobListingCrudController;
+use App\Http\Controllers\Admin\JobApplicationCrudController;
 
 Route::group([
     'prefix' => config('backpack.base.route_prefix', 'admin'),
@@ -25,6 +27,9 @@ Route::group([
     Route::crud('registration', RegistrationCrudController::class);
     Route::crud('practice-material', PracticeMaterialCrudController::class);
     Route::crud('review', ReviewCrudController::class);
+    Route::crud('job-listing', JobListingCrudController::class);
+    Route::get('job-application/{jobApplication}/cv', [JobApplicationCrudController::class, 'downloadCv'])->name('admin.job-application.cv');
+    Route::crud('job-application', JobApplicationCrudController::class);
 
     // Newsletter routes
     Route::get('newsletter', [NewsletterController::class, 'showForm'])->name('admin.newsletter.form');

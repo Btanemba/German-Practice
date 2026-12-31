@@ -32,7 +32,7 @@
                     <h2>{{ __('messages.footer_about') }}</h2>
                     <ul>
                         <li><a href="{{ route('team') }}">Team</a></li>
-                        <li><a href="#">Jobs</a></li>
+                        <li><a href="{{ route('jobs') }}">{{ __('messages.jobs') }}</a></li>
                         <li><a href="javascript:void(0);" class="contactUsBtn">{{ __('messages.contact') }}</a></li>
                     </ul>
                 </div>
@@ -40,7 +40,7 @@
                     <h2>{{ __('messages.footer_privacy_terms') }}</h2>
                     <ul>
                         <li><a href="{{ route('community-guidelines') }}">{{ __('messages.footer_community_guidelines') }}</a></li>
-                        <li><a href="#">{{ __('messages.footer_terms') }}</a></li>
+                        <li><a href="{{ route('terms') }}">{{ __('messages.footer_terms') }}</a></li>
                         <li><a href="#">{{ __('messages.footer_privacy') }}</a></li>
                     </ul>
                 </div>

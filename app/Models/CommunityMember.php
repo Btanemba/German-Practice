@@ -43,4 +43,18 @@ class CommunityMember extends Model
         'subscription_begins' => 'date',
         'subscription_ends' => 'date',
     ];
+
+    public function getSubscriptionStatusAttribute(): string
+    {
+        if (! $this->subscription_begins || ! $this->subscription_ends) {
+            return 'incomplete';
+        }
+
+        $today = today();
+        if ($this->subscription_ends->lt($today)) {
+            return 'expired';
+        }
+
+        return $this->subscription_begins->gt($today) ? 'upcoming' : 'active';
+    }
 }

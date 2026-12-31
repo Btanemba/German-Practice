@@ -13,6 +13,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\QrCodeController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\CommunityMemberController;
+use App\Http\Controllers\JobListingController;
 
 // Homepage with Events and Practice Materials
 Route::get('/', function () {
@@ -43,10 +44,16 @@ Route::get('/get-hangouts', function () {
 // Team page
 Route::get('/team', [TeamController::class, 'index'])->name('team');
 
+Route::get('/jobs', [JobListingController::class, 'index'])->name('jobs');
+Route::post('/jobs/{jobListing}/apply', [JobListingController::class, 'apply'])
+    ->middleware('throttle:5,1')->name('jobs.apply');
+
 // Community Guidelines page
 Route::get('/community-guidelines', function () {
     return view('community-guidelines');
 })->name('community-guidelines');
+
+Route::view('/terms', 'terms')->name('terms');
 
 Route::get('/get-class-levels', [ClassController::class, 'levels']);
 Route::get('/get-classes/{level}', [ClassController::class, 'classes']);

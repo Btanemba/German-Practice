@@ -1,0 +1,70 @@
+[bp-section="crud-operation-list"] #crudTable thead th {
+    border: 0;
+    background: linear-gradient(135deg, #1f2937, #374151);
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+[bp-section="crud-operation-list"] .btn-primary {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+    font-weight: 600;
+}
+
+[bp-section="crud-operation-list"] .btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.35);
+}
+
+.job-listings-back-link {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+[bp-section="crud-operation-create"] .card,
+[bp-section="crud-operation-update"] .card {
+    border: 1px solid var(--tblr-border-color, #e5e9f2);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(37, 49, 80, 0.06);
+}
+
+[bp-section="crud-operation-create"] .card-body,
+[bp-section="crud-operation-update"] .card-body {
+    padding: 28px;
+    row-gap: 20px;
+}
+
+[bp-section="crud-operation-create"] label,
+[bp-section="crud-operation-update"] label {
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+
+[bp-section="crud-operation-create"] .form-control,
+[bp-section="crud-operation-update"] .form-control {
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+[bp-section="crud-operation-create"] textarea,
+[bp-section="crud-operation-update"] textarea {
+    resize: vertical;
+}
+
+[bp-section="crud-operation-create"] #saveActions .btn,
+[bp-section="crud-operation-update"] #saveActions .btn {
+    min-height: 42px;
+    border-radius: 10px;
+}
+
+@media (max-width: 767px) {
+    [bp-section="crud-operation-create"] .card-body,
+    [bp-section="crud-operation-update"] .card-body {
+        padding: 20px;
+    }
+}
