@@ -10,7 +10,12 @@ class JobListing extends Model
 {
     use CrudTrait;
 
-    protected $fillable = ['title', 'description', 'location', 'employment_type','requirements','salary','application_deadline'];
+    public const SALARY_CURRENCIES = [
+        'NGN' => 'Nigerian naira (NGN)',
+        'EUR' => 'Euro (EUR)',
+    ];
+
+    protected $fillable = ['title', 'description', 'location', 'employment_type','requirements','salary','salary_currency','application_deadline'];
 
     public function applications(): HasMany
     {

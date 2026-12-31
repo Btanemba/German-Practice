@@ -14,6 +14,7 @@ class JobListingAdminUiTest extends TestCase
 
         (require database_path('migrations/0001_01_01_000000_create_users_table.php'))->up();
         (require database_path('migrations/2026_12_31_000000_create_job_listings_and_applications_tables.php'))->up();
+        (require database_path('migrations/2027_01_01_000001_add_salary_currency_to_job_listings.php'))->up();
         $this->actingAs(User::factory()->create(), 'backpack');
     }
 

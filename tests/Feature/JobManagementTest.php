@@ -25,6 +25,7 @@ class JobManagementTest extends TestCase
         (require database_path('migrations/0001_01_01_000000_create_users_table.php'))->up();
         (require database_path('migrations/2026_12_31_000000_create_job_listings_and_applications_tables.php'))->up();
         (require database_path('migrations/2027_01_01_000000_expand_job_listing_requirements.php'))->up();
+        (require database_path('migrations/2027_01_01_000001_add_salary_currency_to_job_listings.php'))->up();
         Mail::fake();
         config(['mail.job_application_notification_address' => 'team@example.com']);
 
@@ -69,7 +70,7 @@ class JobManagementTest extends TestCase
             ->assertSee('Remote')
             ->assertSee('Teaching experience')
             ->assertSee('EUR 30 per hour')
-            ->assertSee('2027-02-28')
+            ->assertSee('28 February 2027')
             ->assertSee(route('jobs.apply', $job));
 
         $this->get('/admin/job-listing/'.$job->id.'/edit')->assertOk()
@@ -86,7 +87,7 @@ class JobManagementTest extends TestCase
         ])->assertRedirect()->assertSessionHasNoErrors();
 
         $this->get(route('jobs'))->assertSee('German language tutor')->assertDontSee('Help learners practice German.')
-            ->assertSee('Advanced German')->assertSee('EUR 35 per hour')->assertSee('2027-03-31');
+            ->assertSee('Advanced German')->assertSee('EUR 35 per hour')->assertSee('31 March 2027');
         $this->delete('/admin/job-listing/'.$job->id)->assertOk();
         $this->get(route('jobs'))->assertSee('No positions listed yet');
     }
@@ -121,6 +122,55 @@ class JobManagementTest extends TestCase
             'description' => 'Teach German.',
             'requirements' => str_repeat('A', 10001),
         ])->assertSessionHasErrors('requirements');
+    }
+
+    public function test_salary_currency_can_be_selected_changed_and_cleared(): void
+    {
+        $this->actingAs(User::factory()->create(), 'backpack');
+
+        $this->get('/admin/job-listing/create')->assertOk()
+            ->assertSee('name="salary_currency"', false)
+            ->assertSee('Nigerian naira (NGN)')
+            ->assertSee('Euro (EUR)');
+
+        $this->post('/admin/job-listing', [
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'salary' => '50,000 - 70,000',
+            'salary_currency' => 'NGN',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $job = JobListing::firstOrFail();
+        $this->assertSame('NGN', $job->salary_currency);
+        $this->get(route('jobs'))->assertOk()->assertSee('Salary: NGN 50,000 - 70,000');
+        $this->get('/admin/job-listing/'.$job->id.'/edit')->assertOk()
+            ->assertSee('value="NGN" selected', false);
+
+        $this->put('/admin/job-listing/'.$job->id, [
+            'id' => $job->id,
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'salary' => '30 per hour',
+            'salary_currency' => 'EUR',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame('EUR', $job->fresh()->salary_currency);
+        $this->get(route('jobs'))->assertSee('Salary: EUR 30 per hour');
+
+        $this->put('/admin/job-listing/'.$job->id, [
+            'id' => $job->id,
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'salary' => 'Negotiable',
+            'salary_currency' => '',
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertNull($job->fresh()->salary_currency);
+        $this->get(route('jobs'))->assertSee('Salary: Negotiable');
+
+        $this->from('/admin/job-listing/create')->post('/admin/job-listing', [
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'salary_currency' => 'INVALID',
+        ])->assertSessionHasErrors('salary_currency');
     }
 
     public function test_expanding_requirements_preserves_existing_listings(): void

@@ -31,8 +31,8 @@
                                             <div class="job-card-meta">
                                                 @if($job->location)<span>{{ $job->location }}</span>@endif
                                                 @if($job->employment_type)<span>{{ $job->employment_type }}</span>@endif
-                                                @if($job->salary)<span>{{ __('messages.jobs_salary') }}: {{ $job->salary }}</span>@endif
-                                                @if($job->application_deadline)<span>{{ __('messages.jobs_deadline') }}: {{ $job->application_deadline }}</span>@endif
+                                                @if($job->salary)<span>{{ __('messages.jobs_salary') }}: @if($job->salary_currency){{ $job->salary_currency }} @endif{{ $job->salary }}</span>@endif
+                                                @if($job->application_deadline)<span>{{ __('messages.jobs_deadline') }}: <time datetime="{{ $job->application_deadline }}">{{ \Carbon\Carbon::parse($job->application_deadline)->locale(app()->getLocale())->isoFormat('D MMMM YYYY') }}</time></span>@endif
                                             </div>
                                         </div>
                                     </div>

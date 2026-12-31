@@ -39,7 +39,15 @@ class JobListingCrudController extends CrudController
         CRUD::addField(['name' => 'requirements', 'label' => 'Requirements', 'type' => 'textarea', 'attributes' => ['rows' => 8, 'maxlength' => 10000]]);
         CRUD::addField(['name' => 'location', 'label' => 'Location', 'type' => 'text', 'wrapper' => ['class' => 'form-group col-md-6']]);
         CRUD::addField(['name' => 'employment_type', 'label' => 'Employment type', 'type' => 'text', 'hint' => 'For example: full-time or part-time.', 'wrapper' => ['class' => 'form-group col-md-6']]);
-        CRUD::addField(['name' => 'salary', 'label' => 'Salary', 'type' => 'text', 'wrapper' => ['class' => 'form-group col-md-6']]);
+        CRUD::addField(['name' => 'salary', 'label' => 'Salary', 'type' => 'text', 'hint' => 'Enter the amount or range without the currency when selecting one.', 'wrapper' => ['class' => 'form-group col-md-6']]);
+        CRUD::addField([
+            'name' => 'salary_currency',
+            'label' => 'Currency',
+            'type' => 'select_from_array',
+            'options' => JobListing::SALARY_CURRENCIES,
+            'allows_null' => true,
+            'wrapper' => ['class' => 'form-group col-md-6'],
+        ]);
         CRUD::addField(['name' => 'application_deadline', 'label' => 'Application deadline', 'type' => 'date', 'wrapper' => ['class' => 'form-group col-md-6']]);
     }
 

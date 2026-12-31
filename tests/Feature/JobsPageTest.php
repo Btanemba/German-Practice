@@ -66,4 +66,19 @@ class JobsPageTest extends TestCase
         $this->assertStringNotContainsString('END OF DESCRIPTION', $summary[1]);
         $this->assertStringNotContainsString('Teaching experience', $summary[1]);
     }
+
+    public function test_deadline_is_displayed_in_day_month_year_order_for_each_language(): void
+    {
+        JobListing::create([
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'application_deadline' => '2027-01-30',
+        ]);
+
+        $this->get(route('jobs'))->assertOk()
+            ->assertSee('<time datetime="2027-01-30">30 January 2027</time>', false);
+
+        $this->withSession(['locale' => 'de'])->get(route('jobs'))->assertOk()
+            ->assertSee('<time datetime="2027-01-30">30 Januar 2027</time>', false);
+    }
 }

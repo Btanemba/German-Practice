@@ -131,6 +131,10 @@
     overflow-wrap: anywhere;
 }
 
+.job-application[open] .job-summary-description {
+    display: none;
+}
+
 .job-summary-action,
 .job-application button {
     display: inline-flex;
