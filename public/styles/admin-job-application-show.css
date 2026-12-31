@@ -154,6 +154,119 @@
     color: #c0362c;
 }
 
+.application-notice {
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    border: 1px solid #bce7d4;
+    border-radius: 12px;
+    background: #edfbf4;
+    color: #166c48;
+}
+
+.application-notice--error {
+    border-color: #f2b8b8;
+    background: #fff1f0;
+    color: #a4261a;
+}
+
+.application-interview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.application-current-status {
+    margin: 0 0 20px;
+    color: #53647b;
+}
+
+.application-workflow-form {
+    display: grid;
+    gap: 8px;
+}
+
+.application-workflow-form label {
+    margin: 8px 0 0;
+    color: #42536b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.application-workflow-form input,
+.application-workflow-form select,
+.application-workflow-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d5deeb;
+    border-radius: 10px;
+    background: #fbfcff;
+    color: #1e293b;
+    font: inherit;
+}
+
+.application-workflow-form textarea {
+    resize: vertical;
+}
+
+.application-workflow-form input:focus,
+.application-workflow-form select:focus,
+.application-workflow-form textarea:focus {
+    outline: 3px solid #b6d0fb;
+    outline-offset: 1px;
+}
+
+.application-workflow-form button {
+    justify-self: start;
+    margin-top: 12px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #5368d9;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.application-workflow-form button:hover {
+    background: #4254bc;
+}
+
+.application-workflow-hint,
+.application-interview-saved {
+    color: #61728a;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.application-interview-saved {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f5f8ff;
+}
+
+.application-interview-saved p {
+    margin: 6px 0 0;
+}
+
+.application-interview-details {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.application-workflow-error {
+    color: #b4232e;
+    font-size: 0.8rem;
+}
+
+@media print {
+    .application-workflow-form,
+    .application-workflow-hint {
+        display: none;
+    }
+}
+
 @media (max-width: 991px) {
     .application-grid {
         grid-template-columns: minmax(0, 1fr);

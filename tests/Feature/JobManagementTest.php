@@ -26,6 +26,7 @@ class JobManagementTest extends TestCase
         (require database_path('migrations/2026_12_31_000000_create_job_listings_and_applications_tables.php'))->up();
         (require database_path('migrations/2027_01_01_000000_expand_job_listing_requirements.php'))->up();
         (require database_path('migrations/2027_01_01_000001_add_salary_currency_to_job_listings.php'))->up();
+        (require database_path('migrations/2027_01_01_000002_add_status_and_interview_to_job_applications.php'))->up();
         Mail::fake();
         config(['mail.job_application_notification_address' => 'team@example.com']);
 

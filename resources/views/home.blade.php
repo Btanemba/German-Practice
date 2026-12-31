@@ -166,6 +166,7 @@
                                     <li><a href="javascript:void(0);"
                                             class="contactUsBtn">{{ __('messages.contact') }}</a></li>
                                     <li><a href="{{ route('jobs') }}">{{ __('messages.jobs') }}</a></li>
+                                    <li>@include('components.german-level-menu')</li>
 
                                 </ul>
                             </nav>

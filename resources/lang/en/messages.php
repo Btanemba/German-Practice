@@ -9,6 +9,7 @@ return [
     'events' => 'Classes',
     'contact' => 'Contact',
     'admin_login' => 'Login',
+    'test_german_level' => 'Test German Level',
     'admin_login_eyebrow' => 'Sprachraum workspace',
     'admin_login_welcome' => 'Good to have you back.',
     'admin_login_welcome_description' => 'Everything you need to support our learners and keep the community growing.',

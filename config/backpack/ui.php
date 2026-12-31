@@ -46,7 +46,7 @@ return [
     // ----
 
     // Project name - shown in the window title
-    'project_name' => 'LGWT',
+    'project_name' => 'Sprachraum',
 
     // Content of the HTML meta robots tag to prevent indexing and link following
 

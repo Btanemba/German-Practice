@@ -31,4 +31,15 @@ class TeamPageTest extends TestCase
 
         $this->assertMatchesRegularExpression('/aria-label="Deutsch"\s+aria-current="true"/', $response->getContent());
     }
+
+    public function test_shared_navigation_shows_the_german_test_levels(): void
+    {
+        $this->get(route('team'))->assertOk()
+            ->assertSee('Test German Level')
+            ->assertSee(asset('js/german-level-menu.js'))
+            ->assertSeeInOrder(['A1</span>', 'A2</span>', 'B1</span>', 'B2</span>', 'C1</span>', 'C2</span>'], false);
+
+        $this->withSession(['locale' => 'de'])->get(route('team'))->assertOk()
+            ->assertSee('Deutschkenntnisse testen');
+    }
 }

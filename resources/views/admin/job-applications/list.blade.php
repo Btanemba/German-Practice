@@ -4,6 +4,7 @@
     <link rel="stylesheet" href="{{ asset('styles/admin-crud-list.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/admin-crud-header.css') }}">
     <link rel="stylesheet" href="{{ asset('styles/admin-job-applications.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/admin-job-application-status.css') }}">
 @endpush
 
 @section('header')

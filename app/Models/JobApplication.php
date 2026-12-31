@@ -12,7 +12,22 @@ class JobApplication extends Model
 {
     use CrudTrait;
 
+    public const STATUSES = [
+        'new' => 'New',
+        'in_review' => 'In review',
+        'interview' => 'Interview',
+        'rejected' => 'Rejected',
+        'hired' => 'Hired',
+    ];
+
+    protected $attributes = ['status' => 'new'];
+
     protected $fillable = ['job_listing_id', 'job_title', 'first_name', 'last_name', 'email', 'message', 'cv_path'];
+
+    protected function casts(): array
+    {
+        return ['interview_at' => 'immutable_datetime'];
+    }
 
     protected static function booted(): void
     {

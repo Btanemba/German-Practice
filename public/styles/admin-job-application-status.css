@@ -1,0 +1,31 @@
+.application-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #e8efff;
+    color: #355fc2;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.application-status--in_review {
+    background: #fff3dc;
+    color: #946000;
+}
+
+.application-status--interview {
+    background: #eee8ff;
+    color: #6442a8;
+}
+
+.application-status--rejected {
+    background: #ffebeb;
+    color: #ad3434;
+}
+
+.application-status--hired {
+    background: #e1f7ed;
+    color: #16704a;
+}

@@ -65,4 +65,18 @@ class PublicChatTest extends TestCase
             $this->assertStringContainsString('>Jobs</a>', $navigation[0]);
         }
     }
+
+    public function test_home_navigation_shows_all_german_test_levels(): void
+    {
+        $response = $this->get('/')->assertOk()
+            ->assertSee('Test German Level')
+            ->assertSee(asset('styles/german-level-menu.css'))
+            ->assertSee(asset('js/german-level-menu.js'));
+
+        $this->assertSame(1, preg_match('/<details class="german-level-menu">.*?<\\/details>/s', $response->getContent(), $menu));
+        foreach (['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as $level) {
+            $this->assertStringContainsString('>'.$level.'</span>', $menu[0]);
+        }
+        $this->assertStringNotContainsString('<a ', $menu[0]);
+    }
 }

@@ -29,6 +29,8 @@ Route::group([
     Route::crud('review', ReviewCrudController::class);
     Route::crud('job-listing', JobListingCrudController::class);
     Route::get('job-application/{jobApplication}/cv', [JobApplicationCrudController::class, 'downloadCv'])->name('admin.job-application.cv');
+    Route::patch('job-application/{jobApplication}/status', [JobApplicationCrudController::class, 'updateStatus'])->name('admin.job-application.status');
+    Route::post('job-application/{jobApplication}/interview', [JobApplicationCrudController::class, 'scheduleInterview'])->name('admin.job-application.interview');
     Route::crud('job-application', JobApplicationCrudController::class);
 
     // Newsletter routes
