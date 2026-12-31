@@ -30,20 +30,6 @@
     </a>
 </li>
 
-{{-- Chat Messages --}}
-<li class="nav-item">
-    <a class="nav-link nav-chat" href="{{ backpack_url('chat-message') }}">
-        <i class="la la-comments nav-icon"></i>
-        <span>💬 Chats</span>
-        @php
-            $unreadCount = \App\Models\ChatMessage::where('sender_type', 'user')->where('is_read', false)->count();
-        @endphp
-        @if($unreadCount > 0)
-            <span class="badge badge-danger ms-2">{{ $unreadCount }}</span>
-        @endif
-    </a>
-</li>
-
 {{-- Reviews --}}
 <li class="nav-item">
     <a class="nav-link nav-reviews" href="{{ backpack_url('review') }}">
@@ -111,12 +97,6 @@
     /* Clients - Green gradient */
     .nav-clients:hover {
         background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        color: white !important;
-    }
-
-    /* Chat Messages - Teal gradient */
-    .nav-chat:hover {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white !important;
     }
 

@@ -36,15 +36,23 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('plugins/OwlCarousel2-2.2.1/animate.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/main_styles.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/responsive.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/site-footer.css') }}">
+@if(isset($homeHeader) || isset($practiceMaterialsPage))
+<link rel="stylesheet" href="{{ asset('styles/practice-materials.css') }}">
+@endif
 @isset($homeHeader)
 <link rel="stylesheet" href="{{ asset('styles/home-header.css') }}">
 <link rel="stylesheet" href="{{ asset('styles/home-hero.css') }}">
 <link rel="stylesheet" href="{{ asset('styles/community-plans.css') }}">
 <link rel="stylesheet" href="{{ asset('styles/home-instructor.css') }}">
 <link rel="stylesheet" href="{{ asset('styles/home-registration.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/home-reviews.css') }}">
 @endisset
 @isset($communityRegistration)
 <link rel="stylesheet" href="{{ asset('styles/community-register.css') }}">
+@endisset
+@isset($teamPage)
+<link rel="stylesheet" href="{{ asset('styles/team-page.css') }}">
 @endisset
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 

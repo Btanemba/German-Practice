@@ -12,6 +12,36 @@ return [
     'read_more'=> 'Weiterlesen',
     'show_less'=> 'Weniger',
 
+    // Footer
+    'footer_brand_description' => 'Ein Ort, um Deutsch zu lernen, Menschen kennenzulernen und gemeinsam zu wachsen.',
+    'footer_newsletter_eyebrow' => 'Bleib auf dem Laufenden',
+    'footer_newsletter_title' => 'Ein bisschen Deutsch für dein Postfach.',
+    'footer_newsletter_description' => 'Neuigkeiten und Updates aus der Sprachraum-Community.',
+    'footer_email_placeholder' => 'Deine E-Mail-Adresse',
+    'footer_subscribe' => 'Abonnieren',
+    'footer_navigation' => 'Footer-Navigation',
+    'footer_about' => 'Über uns',
+    'footer_privacy_terms' => 'Datenschutz & Rechtliches',
+    'footer_community_guidelines' => 'Community-Richtlinien',
+    'footer_terms' => 'Nutzungsbedingungen',
+    'footer_privacy' => 'Datenschutz',
+
+    // Team page
+    'team_navigation' => 'Hauptnavigation',
+    'team_eyebrow' => 'Die Menschen hinter Sprachraum',
+    'team_heading' => 'Unser Team',
+    'team_intro' => 'Unterschiedliche Stärken, eine gemeinsame Leidenschaft: dich beim Deutschlernen zu unterstützen.',
+    'team_tamara_role' => 'Expertin für die deutsche Sprache',
+    'team_tamara_bio' => 'Tamara unterstützt dich mit Leidenschaft, Fachwissen und individuellen Lernansätzen dabei, schneller fließend Deutsch zu sprechen. Sie verfügt über mehr als vier Jahre Erfahrung im Deutschunterricht.',
+    'team_benedict_role' => 'Softwareentwickler',
+    'team_benedict_bio' => 'Benedict ist Softwareentwickler und entwickelt mit Leidenschaft innovative Lösungen und benutzerfreundliche Technologien.',
+    'team_about_eyebrow' => 'Gemeinsam besser',
+    'team_about_heading' => 'Über unser Team',
+    'team_about_first' => 'Unser Team bei Sprachraum besteht aus einer erfahrenen Sprachlehrerin, einem Softwareentwickler und Sprachbegeisterten, die das Deutschlernen für alle zugänglich und spannend machen möchten.',
+    'team_about_second' => 'Wir glauben daran, dass Sprache Menschen und Kulturen verbindet. Unsere Mission ist es, hochwertigen Deutschunterricht durch innovative Plattformen und persönliche Lernerfahrungen anzubieten.',
+    'team_mission_heading' => 'Unsere Mission',
+    'team_mission_text' => 'Einen Ort zu schaffen, an dem du dein Deutsch Schritt für Schritt verbessern und motiviert bleiben kannst.',
+
     // Hero Section
 
     'hero_eyebrow' => 'Ein bisschen Deutsch, ganz viel Verbindung',
@@ -92,6 +122,8 @@ return [
 
     // Practice Materials Section
     'latest_practice_materials' => 'Die neuesten Übungsmaterialien',
+    'all_practice_materials' => 'Alle Übungsmaterialien',
+    'more_materials' => 'Weitere Materialien',
     'practice_materials_subtitle' => 'Wähle aus unserem interaktiven Lernangebot, das darauf ausgelegt ist, deine Sprachreise zu beschleunigen',
     'get_material' => 'Material erhalten',
     'no_practice_materials' => 'Keine Übungsmaterialien verfügbar',
@@ -197,22 +229,19 @@ return [
     'sessions' => 'Sitzungen',
     'free' => 'KOSTENLOS',
 
-    // Chat Widget
-    'admin_chat' => 'Admin Support',
-    'online' => 'Online',
-    'welcome_message' => 'Hallo! Wie kann ich Ihnen heute helfen?',
-    'type_message' => 'Nachricht eingeben...',
-    'your_name' => 'Ihr Name',
-    'your_email' => 'Ihre E-Mail',
-    'start_chat' => 'Chat starten',
-    'please_fill_name_email' => 'Bitte geben Sie Ihren Namen und Ihre E-Mail ein',
-    'admin_response' => 'Vielen Dank für Ihre Nachricht! Ich melde mich in Kürze bei Ihnen. In der Zwischenzeit können Sie gerne unsere Veranstaltungen und Kurse durchstöbern.',
-
     // Reviews Section
     'user_reviews' => 'Kundenbewertungen',
+    'reviews_eyebrow' => 'Unsere Community',
+    'reviews_subtitle' => 'Echte Erfahrungen von Menschen, die mit uns lernen.',
     'write_review' => 'Schreib eine Bewertung',
     'review_text' => 'Deine Bewertung',
     'submit_review' => 'Bewertung einreichen',
     'review_submitted' => 'Vielen Dank! Ihre Bewertung wurde übermittelt.',
     'no_reviews' => 'Noch keine Bewertungen. Sei der Erste, der deine Erfahrung teilt!',
+    'more_reviews' => 'Weitere Bewertungen',
+    'fewer_reviews' => 'Weniger Bewertungen anzeigen',
+    'reviews_loading' => 'Bewertungen werden geladen...',
+    'reviews_load_error' => 'Bewertungen konnten nicht geladen werden. Bitte versuche es später erneut.',
+    'review_sending' => 'Wird gesendet...',
+    'review_submit_error' => 'Deine Bewertung konnte nicht gesendet werden. Bitte versuche es erneut.',
 ];

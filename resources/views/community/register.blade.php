@@ -134,7 +134,6 @@
         </div>
     </main>
 
-    @include('components.chat-widget')
     @include('layouts.footer')
 </div>
 

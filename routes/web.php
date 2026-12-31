@@ -17,13 +17,19 @@ use App\Http\Controllers\CommunityMemberController;
 // Homepage with Events and Practice Materials
 Route::get('/', function () {
     $events = Event::orderBy('event_date', 'asc')->get();
-    $practiceMaterials = PracticeMaterial::ordered()->get();
+    $practiceMaterials = PracticeMaterial::ordered()->limit(8)->get();
 
     // Get class schedules
     $classSchedules = ClassSchedule::orderBy('level', 'asc')->get();
 
     return view('home', compact('events', 'practiceMaterials', 'classSchedules'));
 });
+
+Route::get('/practice-materials', function () {
+    $practiceMaterials = PracticeMaterial::ordered()->get();
+
+    return view('practice-materials', compact('practiceMaterials'));
+})->name('practice-materials.index');
 
 // Newsletter Subscribe/Unsubscribe
 Route::post('/subscribe', [SubscriptionController::class, 'subscribe'])->name('subscribe');
@@ -33,11 +39,6 @@ Route::get('/unsubscribe/{email}', [SubscriptionController::class, 'unsubscribe'
 Route::get('/get-hangouts', function () {
     return response()->json(Hangout::all());
 });
-
-// Chat routes
-Route::post('/chat/send-message', [App\Http\Controllers\ChatController::class, 'sendMessage'])->name('chat.send');
-Route::get('/chat/get-messages', [App\Http\Controllers\ChatController::class, 'getMessages'])->name('chat.get');
-Route::post('/chat/admin-reply', [App\Http\Controllers\ChatController::class, 'sendAdminReply'])->name('chat.admin-reply');
 
 // Team page
 Route::get('/team', [TeamController::class, 'index'])->name('team');

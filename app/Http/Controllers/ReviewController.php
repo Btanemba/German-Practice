@@ -34,7 +34,6 @@ class ReviewController extends Controller
     {
         $reviews = Review::where('is_approved', true)
             ->orderBy('created_at', 'desc')
-            ->limit(10)
             ->get();
 
         return response()->json($reviews);

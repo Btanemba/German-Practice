@@ -8,7 +8,6 @@ use App\Http\Controllers\Admin\HangoutCrudController;
 use App\Http\Controllers\Admin\ClassScheduleCrudController;
 use App\Http\Controllers\Admin\RegistrationCrudController;
 use App\Http\Controllers\Admin\PracticeMaterialCrudController;
-use App\Http\Controllers\Admin\ChatMessageCrudController;
 use App\Http\Controllers\Admin\ReviewCrudController;
 
 Route::group([
@@ -27,8 +26,6 @@ Route::group([
     Route::crud('practice-material', PracticeMaterialCrudController::class);
     Route::crud('review', ReviewCrudController::class);
 
-     Route::crud('chat-message', ChatMessageCrudController::class);
-
     // Newsletter routes
     Route::get('newsletter', [NewsletterController::class, 'showForm'])->name('admin.newsletter.form');
     Route::post('newsletter/send', [NewsletterController::class, 'send'])->name('admin.newsletter.send');
@@ -44,11 +41,6 @@ Route::post('registration/bulk-email-class', [RegistrationCrudController::class,
     Route::get('registration/export-class-form', [RegistrationCrudController::class, 'exportClassRegistrationsForm']);
     Route::post('registration/export-class', [RegistrationCrudController::class, 'exportClassRegistrations']);
 
-   // Chat message specific routes
-    Route::get('chat-message/{id}/mark-read', [ChatMessageCrudController::class, 'markAsRead']);
-    Route::get('chat-message/{id}/conversation', [ChatMessageCrudController::class, 'viewConversation']);
-    Route::get('chat-message/{id}/reply', [ChatMessageCrudController::class, 'showReplyForm']);
-    Route::post('chat-message/{id}/send-reply', [ChatMessageCrudController::class, 'sendReply']);
     Route::crud('community-member', \App\Http\Controllers\Admin\CommunityMemberCrudController::class);
 }); // this should be the absolute last line of this file
 

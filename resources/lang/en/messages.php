@@ -12,6 +12,36 @@ return [
     'read_more'=> 'Read More',
     'show_less'=> 'Show Less',
 
+    // Footer
+    'footer_brand_description' => 'A place to learn German, connect with others, and grow together.',
+    'footer_newsletter_eyebrow' => 'Stay in the loop',
+    'footer_newsletter_title' => 'A little German in your inbox.',
+    'footer_newsletter_description' => 'Get news and updates from the Sprachraum community.',
+    'footer_email_placeholder' => 'Enter your email',
+    'footer_subscribe' => 'Subscribe',
+    'footer_navigation' => 'Footer navigation',
+    'footer_about' => 'About us',
+    'footer_privacy_terms' => 'Privacy & terms',
+    'footer_community_guidelines' => 'Community guidelines',
+    'footer_terms' => 'Terms',
+    'footer_privacy' => 'Privacy',
+
+    // Team page
+    'team_navigation' => 'Main navigation',
+    'team_eyebrow' => 'The people behind Sprachraum',
+    'team_heading' => 'Our Team',
+    'team_intro' => 'Different strengths, one shared passion for helping you learn German.',
+    'team_tamara_role' => 'German Language Expert',
+    'team_tamara_bio' => 'Tamara brings passion, expertise, and personalized learning approaches to help you achieve fluency faster with 4+ years of experience in teaching German.',
+    'team_benedict_role' => 'Software Developer',
+    'team_benedict_bio' => 'Benedict is a skilled software developer with a passion for creating innovative solutions and enhancing user experiences through technology.',
+    'team_about_eyebrow' => 'Better together',
+    'team_about_heading' => 'About our team',
+    'team_about_first' => 'At Sprachraum, our team is composed of an experienced language educator, software developer, and language enthusiasts dedicated to making German language learning accessible and engaging for everyone.',
+    'team_about_second' => 'We believe in the power of language to connect people and cultures. Our mission is to provide high-quality German language education through innovative platforms and personalized learning experiences.',
+    'team_mission_heading' => 'Our mission',
+    'team_mission_text' => 'To create a place where you can improve your German step by step and stay motivated.',
+
     // Hero Section
 
     'hero_eyebrow' => 'A little German, a lot of connection',
@@ -92,6 +122,8 @@ return [
 
     // Practice Materials Section
     'latest_practice_materials' => 'Latest Practice Materials',
+    'all_practice_materials' => 'All Practice Materials',
+    'more_materials' => 'More Materials',
     'practice_materials_subtitle' => 'Choose from our interactive learning methods designed to accelerate your German language journey',
     'get_material' => 'Get Material',
     'no_practice_materials' => 'No Practice Materials Available',
@@ -197,22 +229,19 @@ return [
     'sessions' => 'sessions',
     'free' => 'FREE',
 
-    // Chat Widget
-    'admin_chat' => 'Admin Support',
-    'online' => 'Online',
-    'welcome_message' => 'Hi! How can I help you today?',
-    'type_message' => 'Type your message...',
-    'your_name' => 'Your Name',
-    'your_email' => 'Your Email',
-    'start_chat' => 'Start Chat',
-    'please_fill_name_email' => 'Please fill in your name and email',
-    'admin_response' => 'Thank you for your message! I\'ll get back to you shortly. In the meantime, feel free to browse our events and classes.',
-
     // Reviews Section
     'user_reviews' => 'User Reviews',
+    'reviews_eyebrow' => 'Our community',
+    'reviews_subtitle' => 'Real experiences from people learning with us.',
     'write_review' => 'Write a Review',
     'review_text' => 'Your Review',
     'submit_review' => 'Submit Review',
     'review_submitted' => 'Thank you! Your review was submitted.',
     'no_reviews' => 'No reviews yet. Be the first to share your experience!',
+    'more_reviews' => 'More reviews',
+    'fewer_reviews' => 'Show fewer reviews',
+    'reviews_loading' => 'Loading reviews...',
+    'reviews_load_error' => 'Reviews could not be loaded. Please try again later.',
+    'review_sending' => 'Sending...',
+    'review_submit_error' => 'Unable to submit your review. Please try again.',
 ];

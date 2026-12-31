@@ -2,55 +2,53 @@
 <!-- Add SweetAlert2 (in your layout or before </body>) -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<footer class="footer">
-    <div class="footer_body py-5">
-        <div class="container">
-            <div class="row">
-
-                <!-- Newsletter -->
-                <div class="col-lg-4 col-md-6 footer_col mb-4">
-                    <div class="newsletter_container text-start">
-                        <div class="footer_logo mb-3">
-                            <a href="#" class="text-decoration-none fs-3 fw-bold text-primary">Sprachraum</a>
-                        </div>
-                        <div class="footer_title mb-2 fw-semibold">Subscribe to our Newsletter</div>
-
-                        <form id="subscribeForm" action="{{ route('subscribe') }}" method="POST">
-                            @csrf
-                            <div class="input-group">
-                                <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
-                                <button type="submit" class="btn btn-primary px-4">Subscribe</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <!-- About -->
-                 <div class="col-lg-2 offset-lg-3 footer_col">
-                    <div>
-                        <div class="footer_title">About Us</div>
-                        <ul class="footer_list">
-                            <li><a href="{{ route('team') }}">Team</a></li>
-                            <li><a href="#">Jobs</a></li>
-
-                            <li><a href="javascript:void(0);" class="contactUsBtn">{{ __('messages.contact') }}</a></li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Privacy -->
-                <div class="col-lg-2 footer_col clearfix">
-                    <div>
-                        <div class="footer_title">Privacy & Terms</div>
-                        <ul class="footer_list">
-                            <li><a href="{{ route('community-guidelines') }}">Community Guidelines</a></li>
-                            <li><a href="#">Terms</a></li>
-                            <li><a href="#">Privacy</a></li>
-                        </ul>
-                    </div>
-                </div>
-
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-main">
+            <div class="site-footer-brand">
+                <a class="site-footer-logo" href="/" aria-label="Sprachraum — {{ __('messages.home') }}">
+                    <span class="site-footer-logo-mark" aria-hidden="true">S</span>
+                    <span>sprach<span>raum</span></span>
+                </a>
+                <p>{{ __('messages.footer_brand_description') }}</p>
             </div>
+
+            <div class="site-footer-newsletter">
+                <span class="site-footer-eyebrow">{{ __('messages.footer_newsletter_eyebrow') }}</span>
+                <h2>{{ __('messages.footer_newsletter_title') }}</h2>
+                <p>{{ __('messages.footer_newsletter_description') }}</p>
+                <form id="subscribeForm" action="{{ route('subscribe') }}" method="POST">
+                    @csrf
+                    <label class="sr-only" for="footer-email">{{ __('messages.email_address') }}</label>
+                    <div class="site-footer-form-fields">
+                        <input id="footer-email" type="email" name="email" autocomplete="email" placeholder="{{ __('messages.footer_email_placeholder') }}" required>
+                        <button type="submit">{{ __('messages.footer_subscribe') }} <span aria-hidden="true">&rarr;</span></button>
+                    </div>
+                </form>
+            </div>
+
+            <nav class="site-footer-links" aria-label="{{ __('messages.footer_navigation') }}">
+                <div>
+                    <h2>{{ __('messages.footer_about') }}</h2>
+                    <ul>
+                        <li><a href="{{ route('team') }}">Team</a></li>
+                        <li><a href="#">Jobs</a></li>
+                        <li><a href="javascript:void(0);" class="contactUsBtn">{{ __('messages.contact') }}</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>{{ __('messages.footer_privacy_terms') }}</h2>
+                    <ul>
+                        <li><a href="{{ route('community-guidelines') }}">{{ __('messages.footer_community_guidelines') }}</a></li>
+                        <li><a href="#">{{ __('messages.footer_terms') }}</a></li>
+                        <li><a href="#">{{ __('messages.footer_privacy') }}</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; {{ date('Y') }} Sprachraum</span>
+            <span>{{ __('messages.brand_tagline') }}</span>
         </div>
     </div>
 </footer>
@@ -119,3 +117,17 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b3661879c45964393cc251f/1kb66pudb';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
