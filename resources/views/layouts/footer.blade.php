@@ -33,7 +33,7 @@
                     <ul>
                         <li><a href="{{ route('team') }}">Team</a></li>
                         <li><a href="{{ route('jobs') }}">{{ __('messages.jobs') }}</a></li>
-                        <li><a href="javascript:void(0);" class="contactUsBtn">{{ __('messages.contact') }}</a></li>
+                        <li><a href="mailto:sprachraum.connect@gmail.com" class="contactUsBtn">{{ __('messages.contact') }}</a></li>
                     </ul>
                 </div>
                 <div>
@@ -52,6 +52,8 @@
         </div>
     </div>
 </footer>
+
+@include('components.contact-modal')
 
 <!-- SweetAlert2 Script -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -14,9 +14,12 @@ class PublicFooterTest extends TestCase
             ->assertSee(route('community-guidelines'))
             ->assertSee('id="footer-email"', false)
             ->assertSee('for="footer-email"', false)
+            ->assertSee('mailto:sprachraum.connect@gmail.com', false)
+            ->assertSee('id="contactModal"', false)
             ->assertSee('class="contactUsBtn"', false);
 
         $this->assertSame(1, substr_count($response->getContent(), 'id="subscribeForm"'));
+        $this->assertSame(1, substr_count($response->getContent(), 'id="contactModal"'));
     }
 
     public function test_footer_copy_follows_the_selected_language(): void

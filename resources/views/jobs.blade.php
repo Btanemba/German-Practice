@@ -15,26 +15,6 @@
                 @forelse($jobListings as $job)
                     @php($jobErrors = $errors->getBag('job_'.$job->id))
                     <article id="job-{{ $job->id }}" class="job-card">
-                        <div class="job-card-heading">
-                            <span class="jobs-empty-icon" aria-hidden="true"><i class="fa fa-briefcase"></i></span>
-                            <div>
-                                <h3>{{ $job->title }}</h3>
-                                @if($job->location || $job->employment_type || $job->salary)
-                                    <div class="job-card-meta">
-                                        @if($job->location)<span>{{ $job->location }}</span>@endif
-                                        @if($job->employment_type)<span>{{ $job->employment_type }}</span>@endif
-                                        @if($job->salary)<span>{{ __('messages.jobs_salary') }}: {{ $job->salary }}</span>@endif
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-                        <p class="job-description">{{ $job->description }}</p>
-                        @if($job->requirements)
-                            <p class="job-description"><strong>{{ __('messages.jobs_requirements') }}:</strong><br>{{ $job->requirements }}</p>
-                        @endif
-                        @if($job->application_deadline)
-                            <p class="job-description"><strong>{{ __('messages.jobs_deadline') }}:</strong> {{ $job->application_deadline }}</p>
-                        @endif
                         @if(session('application_success_job') == $job->id && session('application_success'))
                             <p class="job-form-success" role="status">{{ session('application_success') }}</p>
                         @endif
@@ -42,7 +22,30 @@
                             <p class="job-form-errors" role="alert">{{ session('application_notification_failed') }}</p>
                         @endif
                         <details class="job-application" @if($jobErrors->any()) open @endif>
-                            <summary>{{ __('messages.jobs_apply') }} <span aria-hidden="true">&rarr;</span></summary>
+                            <summary class="job-summary">
+                                <div class="job-summary-content">
+                                    <div class="job-card-heading">
+                                        <span class="jobs-empty-icon" aria-hidden="true"><i class="fa fa-briefcase"></i></span>
+                                        <div class="job-card-title">
+                                            <h3>{{ $job->title }}</h3>
+                                            <div class="job-card-meta">
+                                                @if($job->location)<span>{{ $job->location }}</span>@endif
+                                                @if($job->employment_type)<span>{{ $job->employment_type }}</span>@endif
+                                                @if($job->salary)<span>{{ __('messages.jobs_salary') }}: {{ $job->salary }}</span>@endif
+                                                @if($job->application_deadline)<span>{{ __('messages.jobs_deadline') }}: {{ $job->application_deadline }}</span>@endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="job-summary-description">{{ \Illuminate\Support\Str::limit(preg_replace('/\s+/u', ' ', trim($job->description)), 220) }}</span>
+                                </div>
+                                <span class="job-summary-action"><span class="job-action-open">{{ __('messages.jobs_view_apply') }}</span><span class="job-action-close">{{ __('messages.jobs_hide_details') }}</span> <span aria-hidden="true">&rarr;</span></span>
+                            </summary>
+                            <div class="job-details">
+                                <p class="job-description">{{ $job->description }}</p>
+                                @if($job->requirements)
+                                    <p class="job-description"><strong>{{ __('messages.jobs_requirements') }}:</strong><br>{{ $job->requirements }}</p>
+                                @endif
+                            </div>
                             <form method="POST" action="{{ route('jobs.apply', $job) }}" enctype="multipart/form-data">
                                 @csrf
                                 @if($jobErrors->any())

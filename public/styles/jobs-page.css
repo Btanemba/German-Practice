@@ -68,8 +68,14 @@
     flex: 0 0 58px;
 }
 
+.job-card-title {
+    display: block;
+    min-width: 0;
+}
+
 .super_container .job-card h3 {
-    margin: 0 0 8px;
+    display: block;
+    margin-bottom: 8px;
     color: #172d50;
     font-size: 1.3rem;
     font-weight: 700;
@@ -100,9 +106,35 @@
     overflow-wrap: anywhere;
 }
 
-.job-application summary,
+.job-application .job-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+.job-summary-content {
+    display: block;
+    min-width: 0;
+    max-width: 680px;
+}
+
+.job-summary-description {
+    display: block;
+    margin-top: 16px;
+    color: #61728a;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.job-summary-action,
 .job-application button {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 10px;
     padding: 12px 18px;
@@ -119,9 +151,24 @@
     display: none;
 }
 
-.job-application summary:hover,
+.job-summary:hover .job-summary-action,
 .job-application button:hover {
     background: #1d4ed8;
+}
+
+.job-action-close,
+.job-application[open] .job-action-open {
+    display: none;
+}
+
+.job-application[open] .job-action-close {
+    display: inline;
+}
+
+.job-details {
+    margin-top: 24px;
+    padding-top: 1px;
+    border-top: 1px solid #e6edf7;
 }
 
 .job-application form {
@@ -255,5 +302,11 @@
 
     .job-form-row {
         grid-template-columns: 1fr;
+    }
+
+    .job-application .job-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
     }
 }

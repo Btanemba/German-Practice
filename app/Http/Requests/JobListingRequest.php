@@ -16,7 +16,7 @@ class JobListingRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:10000',
-            'requirements' => 'nullable|string|max:255',
+            'requirements' => 'nullable|string|max:10000',
             'location' => 'nullable|string|max:255',
             'employment_type' => 'nullable|string|max:255',
             'salary' => 'nullable|string|max:255',

@@ -24,6 +24,7 @@ class JobManagementTest extends TestCase
 
         (require database_path('migrations/0001_01_01_000000_create_users_table.php'))->up();
         (require database_path('migrations/2026_12_31_000000_create_job_listings_and_applications_tables.php'))->up();
+        (require database_path('migrations/2027_01_01_000000_expand_job_listing_requirements.php'))->up();
         Mail::fake();
         config(['mail.job_application_notification_address' => 'team@example.com']);
 
@@ -88,6 +89,54 @@ class JobManagementTest extends TestCase
             ->assertSee('Advanced German')->assertSee('EUR 35 per hour')->assertSee('2027-03-31');
         $this->delete('/admin/job-listing/'.$job->id)->assertOk();
         $this->get(route('jobs'))->assertSee('No positions listed yet');
+    }
+
+    public function test_admin_can_save_long_requirements_and_they_are_shown_on_the_job_page(): void
+    {
+        $this->actingAs(User::factory()->create(), 'backpack');
+        $requirements = rtrim(str_repeat("Relevant experience and communication skills.\n", 10));
+
+        $this->post('/admin/job-listing', [
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'requirements' => $requirements,
+        ])->assertRedirect()->assertSessionHasNoErrors();
+
+        $job = JobListing::firstOrFail();
+        $this->assertSame($requirements, $job->requirements);
+        $this->get('/admin/job-listing/'.$job->id.'/edit')->assertOk()->assertSee($requirements);
+        $this->get(route('jobs'))->assertOk()->assertSee($requirements);
+
+        $updated = str_repeat('A', 10000);
+        $this->put('/admin/job-listing/'.$job->id, [
+            'id' => $job->id,
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'requirements' => $updated,
+        ])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame($updated, $job->fresh()->requirements);
+
+        $this->from('/admin/job-listing/create')->post('/admin/job-listing', [
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'requirements' => str_repeat('A', 10001),
+        ])->assertSessionHasErrors('requirements');
+    }
+
+    public function test_expanding_requirements_preserves_existing_listings(): void
+    {
+        $migration = require database_path('migrations/2027_01_01_000000_expand_job_listing_requirements.php');
+        $migration->down();
+        $job = JobListing::create([
+            'title' => 'Tutor',
+            'description' => 'Teach German.',
+            'requirements' => 'Existing requirements',
+        ]);
+
+        $migration->up();
+
+        $this->assertSame('text', \Illuminate\Support\Facades\Schema::getColumnType('job_listings', 'requirements'));
+        $this->assertSame('Existing requirements', $job->fresh()->requirements);
     }
 
     public function test_application_requires_a_cv_and_reopens_the_correct_form(): void

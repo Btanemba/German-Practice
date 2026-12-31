@@ -36,7 +36,7 @@ class JobListingCrudController extends CrudController
         CRUD::setValidation(JobListingRequest::class);
         CRUD::addField(['name' => 'title', 'label' => 'Title', 'type' => 'text']);
         CRUD::addField(['name' => 'description', 'label' => 'Description', 'type' => 'textarea', 'attributes' => ['rows' => 8]]);
-        CRUD::addField(['name' => 'requirements', 'label' => 'Requirements', 'type' => 'textarea', 'attributes' => ['rows' => 3, 'maxlength' => 255]]);
+        CRUD::addField(['name' => 'requirements', 'label' => 'Requirements', 'type' => 'textarea', 'attributes' => ['rows' => 8, 'maxlength' => 10000]]);
         CRUD::addField(['name' => 'location', 'label' => 'Location', 'type' => 'text', 'wrapper' => ['class' => 'form-group col-md-6']]);
         CRUD::addField(['name' => 'employment_type', 'label' => 'Employment type', 'type' => 'text', 'hint' => 'For example: full-time or part-time.', 'wrapper' => ['class' => 'form-group col-md-6']]);
         CRUD::addField(['name' => 'salary', 'label' => 'Salary', 'type' => 'text', 'wrapper' => ['class' => 'form-group col-md-6']]);

@@ -37,6 +37,7 @@
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/main_styles.css') }}">
 <link rel="stylesheet" type="text/css" href="{{ asset('styles/responsive.css') }}">
 <link rel="stylesheet" href="{{ asset('styles/site-footer.css') }}">
+<link rel="stylesheet" href="{{ asset('styles/contact-modal.css') }}">
 @if(isset($homeHeader) || isset($practiceMaterialsPage))
 <link rel="stylesheet" href="{{ asset('styles/practice-materials.css') }}">
 @endif
