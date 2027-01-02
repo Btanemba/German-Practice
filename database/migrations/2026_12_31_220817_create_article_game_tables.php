@@ -76,8 +76,8 @@ return new class extends Migration
                 $table->timestamp('answered_at')->nullable();
                 $table->timestamps();
 
-                $table->unique(['article_game_session_id', 'article_word_id']);
-                $table->unique(['article_game_session_id', 'question_order']);
+                $table->unique(['article_game_session_id', 'article_word_id'], 'answers_session_word_unique');
+                $table->unique(['article_game_session_id', 'question_order'], 'answers_session_order_unique');
             });
         }
     }

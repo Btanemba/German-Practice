@@ -13,7 +13,7 @@ class ArticleGameSession extends Model
     use HasFactory, CrudTrait;
 
     protected $fillable = [
-        'user_id', 'article_category_id', 'level', 'total_questions',
+        'user_id', 'guest_first_name', 'guest_last_name', 'guest_email', 'article_category_id', 'level', 'total_questions',
         'correct_answers', 'wrong_answers', 'score', 'xp_earned', 'best_streak',
         'status', 'mode', 'started_at', 'completed_at',
     ];

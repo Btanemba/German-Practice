@@ -55,6 +55,7 @@ Route::get('/community-guidelines', function () {
 })->name('community-guidelines');
 
 Route::view('/terms', 'terms')->name('terms');
+Route::view('/privacy', 'privacy')->name('privacy');
 Route::view('/test-german-level', 'test-german-level')->name('test-german-level');
 Route::redirect('/game-quest', '/games')->name('game-quest');
 

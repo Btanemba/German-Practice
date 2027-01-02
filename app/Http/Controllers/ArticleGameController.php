@@ -15,6 +15,9 @@ class ArticleGameController extends Controller
 {
     private const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+    private const GUEST_GAMES = 'guest_article_games';
+    private const GUEST_PLAYER = 'guest_article_player';
+
     private function currentUser(Request $request)
     {
         $user = $request->user();
@@ -23,22 +26,37 @@ class ArticleGameController extends Controller
             $user = backpack_user();
         }
 
-        abort_if(!$user, 302, 'Authentication required.', ['Location' => backpack_url('login')]);
-
         return $user;
     }
 
-    public function index()
+    // Guest games have no user; they belong to the browser session that started them.
+    private function ownedSessions(Request $request)
     {
-        $user = auth()->user();
-        $bestScore = $user
-            ? ArticleGameSession::where('user_id', $user->id)->where('status', 'completed')->max('score')
-            : null;
+        $user = $this->currentUser($request);
+
+        return $user
+            ? ArticleGameSession::where('user_id', $user->id)
+            : ArticleGameSession::whereNull('user_id')
+                ->whereIn('id', $request->session()->get(self::GUEST_GAMES, []));
+    }
+
+    private function authorizeSession(Request $request, ArticleGameSession $session): void
+    {
+        $owns = $session->user_id === null
+            ? in_array($session->id, $request->session()->get(self::GUEST_GAMES, []))
+            : $session->user_id === $this->currentUser($request)?->id;
+
+        abort_unless($owns, 403);
+    }
+
+    public function index(Request $request)
+    {
+        $bestScore = $this->ownedSessions($request)->where('status', 'completed')->max('score');
 
         return view('games.index', compact('bestScore'));
     }
 
-    public function articleSetup()
+    public function articleSetup(Request $request)
     {
         $categories = ArticleCategory::where('is_active', true)
             ->withCount(['words' => function ($query) {
@@ -53,21 +71,20 @@ class ArticleGameController extends Controller
             $available[$level] = ArticleWord::where('level', $level)->where('is_active', true)->count();
         }
 
-        $bestScore = auth()->check()
-            ? ArticleGameSession::where('user_id', auth()->id())->where('status', 'completed')->max('score')
-            : (function_exists('backpack_auth') && backpack_auth()->check()
-                ? ArticleGameSession::where('user_id', backpack_user()->id)->where('status', 'completed')->max('score')
-                : null);
+        $bestScore = $this->ownedSessions($request)->where('status', 'completed')->max('score');
 
         return view('games.article.setup', compact('categories', 'available', 'bestScore'));
     }
 
     public function start(Request $request)
     {
+        // A revision round is as long as the mistakes available, so any size up to 30 is valid.
+        $isRevision = $request->input('mode') === 'revision';
+
         $validator = Validator::make($request->all(), [
             'level' => ['required', Rule::in(self::LEVELS)],
             'article_category_id' => ['nullable', 'integer', 'exists:article_categories,id'],
-            'total_questions' => ['required', 'integer', 'in:10,20,30'],
+            'total_questions' => ['required', 'integer', $isRevision ? 'between:1,30' : 'in:10,20,30'],
             'mode' => ['sometimes', Rule::in(['normal', 'revision'])],
         ]);
 
@@ -77,9 +94,28 @@ class ArticleGameController extends Controller
 
         $mode = $request->input('mode', 'normal');
         $categoryId = $request->integer('article_category_id') ?: null;
+        $user = $this->currentUser($request);
+        $player = $user ? null : $request->session()->get(self::GUEST_PLAYER);
 
-        return DB::transaction(function () use ($request, $mode, $categoryId) {
-            $user = $this->currentUser($request);
+        if (!$user && !$player) {
+            $details = Validator::make($request->only('first_name', 'last_name', 'email'), [
+                'first_name' => ['required', 'string', 'max:100'],
+                'last_name' => ['required', 'string', 'max:100'],
+                'email' => ['required', 'email', 'max:255'],
+            ]);
+
+            if ($details->fails()) {
+                $view = view('games.article.details');
+
+                // No errors on the first visit, before the guest has seen the form.
+                return $request->has('first_name') ? $view->withErrors($details) : $view;
+            }
+
+            $player = $details->validated();
+            $request->session()->put(self::GUEST_PLAYER, $player);
+        }
+
+        return DB::transaction(function () use ($request, $mode, $categoryId, $user, $player) {
             $level = $request->string('level')->toString();
             $total = (int) $request->input('total_questions');
 
@@ -92,9 +128,10 @@ class ArticleGameController extends Controller
             }
 
             if ($mode === 'revision') {
-                $mistakeIds = ArticleGameAnswer::whereHas('session', function ($sessionQuery) use ($user) {
-                    $sessionQuery->where('user_id', $user->id);
-                })
+                $mistakeIds = ArticleGameAnswer::whereIn(
+                    'article_game_session_id',
+                    $this->ownedSessions($request)->select('id')
+                )
                     ->where('is_correct', false)
                     ->pluck('article_word_id')
                     ->unique();
@@ -108,6 +145,11 @@ class ArticleGameController extends Controller
 
             $words = $query->inRandomOrder()->limit($total)->get();
 
+            if ($mode === 'revision') {
+                // Fewer mistaken words may be available than requested (e.g. some were deactivated).
+                $total = $words->count();
+            }
+
             if ($words->count() < $total) {
                 return back()->withErrors([
                     'total_questions' => 'Not enough active vocabulary is available for this selection.',
@@ -115,7 +157,10 @@ class ArticleGameController extends Controller
             }
 
             $session = ArticleGameSession::create([
-                'user_id' => $user->id,
+                'user_id' => $user?->id,
+                'guest_first_name' => $player['first_name'] ?? null,
+                'guest_last_name' => $player['last_name'] ?? null,
+                'guest_email' => $player['email'] ?? null,
                 'article_category_id' => $categoryId,
                 'level' => $level,
                 'total_questions' => $total,
@@ -128,6 +173,10 @@ class ArticleGameController extends Controller
                 'mode' => $mode,
                 'started_at' => now(),
             ]);
+
+            if (!$user) {
+                $request->session()->push(self::GUEST_GAMES, $session->id);
+            }
 
             foreach ($words->values() as $index => $word) {
                 ArticleGameAnswer::create([
@@ -144,7 +193,7 @@ class ArticleGameController extends Controller
 
     public function revision(Request $request, ArticleGameSession $session)
     {
-        abort_unless($session->user_id === $this->currentUser($request)->id, 403);
+        $this->authorizeSession($request, $session);
 
         $request->merge([
             'level' => $session->level,
@@ -158,7 +207,7 @@ class ArticleGameController extends Controller
 
     public function question(Request $request, ArticleGameSession $session)
     {
-        abort_unless($session->user_id === $this->currentUser($request)->id, 403);
+        $this->authorizeSession($request, $session);
 
         if ($session->status === 'completed') {
             return redirect()->route('games.articles.results', ['session' => $session]);
@@ -179,7 +228,7 @@ class ArticleGameController extends Controller
 
     public function answer(Request $request, ArticleGameSession $session)
     {
-        abort_unless($session->user_id === $this->currentUser($request)->id, 403);
+        $this->authorizeSession($request, $session);
 
         $validated = $request->validate([
             'article' => ['required', Rule::in(['der', 'die', 'das'])],
@@ -285,7 +334,7 @@ class ArticleGameController extends Controller
 
     public function results(Request $request, ArticleGameSession $session)
     {
-        abort_unless($session->user_id === $this->currentUser($request)->id, 403);
+        $this->authorizeSession($request, $session);
 
         $session->load(['category', 'answers.word']);
         $mistakes = $session->answers->where('is_correct', false)->values();
@@ -298,7 +347,7 @@ class ArticleGameController extends Controller
 
     public function history(Request $request)
     {
-        $sessions = ArticleGameSession::where('user_id', $this->currentUser($request)->id)
+        $sessions = $this->ownedSessions($request)
             ->where('status', 'completed')
             ->with(['category', 'answers.word'])
             ->latest('completed_at')
@@ -310,6 +359,7 @@ class ArticleGameController extends Controller
     public function leaderboard()
     {
         $overall = ArticleGameSession::where('status', 'completed')
+            ->whereNotNull('user_id')
             ->selectRaw('user_id, SUM(xp_earned) as total_xp, MAX(score) as best_score, COUNT(*) as games')
             ->groupBy('user_id')
             ->with('user')
@@ -318,6 +368,7 @@ class ArticleGameController extends Controller
             ->get();
 
         $weekly = ArticleGameSession::where('status', 'completed')
+            ->whereNotNull('user_id')
             ->where('completed_at', '>=', now()->startOfWeek())
             ->selectRaw('user_id, SUM(xp_earned) as total_xp, MAX(score) as best_score, COUNT(*) as games')
             ->groupBy('user_id')
@@ -327,6 +378,7 @@ class ArticleGameController extends Controller
             ->get();
 
         $monthly = ArticleGameSession::where('status', 'completed')
+            ->whereNotNull('user_id')
             ->where('completed_at', '>=', now()->startOfMonth())
             ->selectRaw('user_id, SUM(xp_earned) as total_xp, MAX(score) as best_score, COUNT(*) as games')
             ->groupBy('user_id')

@@ -41,7 +41,7 @@
                     <ul>
                         <li><a href="{{ route('community-guidelines') }}">{{ __('messages.footer_community_guidelines') }}</a></li>
                         <li><a href="{{ route('terms') }}">{{ __('messages.footer_terms') }}</a></li>
-                        <li><a href="#">{{ __('messages.footer_privacy') }}</a></li>
+                        <li><a href="{{ route('privacy') }}">{{ __('messages.footer_privacy') }}</a></li>
                     </ul>
                 </div>
             </nav>

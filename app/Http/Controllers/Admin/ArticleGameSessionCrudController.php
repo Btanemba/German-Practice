@@ -24,7 +24,14 @@ class ArticleGameSessionCrudController extends CrudController
             'name' => 'user_id',
             'label' => 'Student',
             'type' => 'closure',
-            'function' => fn ($entry) => $entry->user?->name ?? '-',
+            'function' => fn ($entry) => $entry->user?->name
+                ?? (trim("{$entry->guest_first_name} {$entry->guest_last_name}") ?: 'Guest'),
+        ]);
+        CRUD::addColumn([
+            'name' => 'guest_email',
+            'label' => 'Email',
+            'type' => 'closure',
+            'function' => fn ($entry) => $entry->user?->email ?? $entry->guest_email ?? '-',
         ]);
         CRUD::addColumn(['name' => 'level', 'label' => 'Level']);
         CRUD::addColumn([
