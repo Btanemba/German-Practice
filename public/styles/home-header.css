@@ -210,7 +210,7 @@
     }
 
     .super_container .main_nav {
-        flex-wrap: nowrap;
+        flex-wrap: wrap;
         justify-content: space-around;
         gap: 2px;
     }

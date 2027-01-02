@@ -14,6 +14,7 @@ use App\Http\Controllers\QrCodeController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\CommunityMemberController;
 use App\Http\Controllers\JobListingController;
+use App\Http\Controllers\ArticleGameController;
 
 // Homepage with Events and Practice Materials
 Route::get('/', function () {
@@ -54,6 +55,23 @@ Route::get('/community-guidelines', function () {
 })->name('community-guidelines');
 
 Route::view('/terms', 'terms')->name('terms');
+Route::view('/test-german-level', 'test-german-level')->name('test-german-level');
+Route::redirect('/game-quest', '/games')->name('game-quest');
+
+Route::middleware('web')->group(function () {
+    Route::get('/games', [ArticleGameController::class, 'index'])->name('games.index');
+    Route::get('/games/articles', [ArticleGameController::class, 'articleSetup'])->name('games.articles');
+    Route::post('/games/articles/start', [ArticleGameController::class, 'start'])
+        ->middleware('throttle:10,1')->name('games.articles.start');
+    Route::get('/games/articles/history', [ArticleGameController::class, 'history'])->name('games.articles.history');
+    Route::get('/games/articles/leaderboard', [ArticleGameController::class, 'leaderboard'])->name('games.articles.leaderboard');
+    Route::get('/games/articles/{session}/question', [ArticleGameController::class, 'question'])->name('games.articles.question');
+    Route::post('/games/articles/{session}/answer', [ArticleGameController::class, 'answer'])
+        ->middleware('throttle:30,1')->name('games.articles.answer');
+    Route::get('/games/articles/{session}/results', [ArticleGameController::class, 'results'])->name('games.articles.results');
+    Route::post('/games/articles/{session}/revision', [ArticleGameController::class, 'revision'])
+        ->middleware('throttle:10,1')->name('games.articles.revision');
+});
 
 Route::get('/get-class-levels', [ClassController::class, 'levels']);
 Route::get('/get-classes/{level}', [ClassController::class, 'classes']);

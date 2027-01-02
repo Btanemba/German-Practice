@@ -11,6 +11,9 @@ use App\Http\Controllers\Admin\PracticeMaterialCrudController;
 use App\Http\Controllers\Admin\ReviewCrudController;
 use App\Http\Controllers\Admin\JobListingCrudController;
 use App\Http\Controllers\Admin\JobApplicationCrudController;
+use App\Http\Controllers\Admin\ArticleCategoryCrudController;
+use App\Http\Controllers\Admin\ArticleWordCrudController;
+use App\Http\Controllers\Admin\ArticleGameSessionCrudController;
 
 Route::group([
     'prefix' => config('backpack.base.route_prefix', 'admin'),
@@ -49,6 +52,13 @@ Route::post('registration/bulk-email-class', [RegistrationCrudController::class,
     Route::post('registration/export-class', [RegistrationCrudController::class, 'exportClassRegistrations']);
 
     Route::crud('community-member', \App\Http\Controllers\Admin\CommunityMemberCrudController::class);
+    Route::crud('article-category', ArticleCategoryCrudController::class);
+    Route::get('article-word/import', [ArticleWordCrudController::class, 'importForm'])->name('admin.article-word.import.form');
+    Route::post('article-word/import', [ArticleWordCrudController::class, 'import'])->name('admin.article-word.import');
+    Route::get('article-word/template', [ArticleWordCrudController::class, 'template'])->name('admin.article-word.template');
+    Route::get('article-word/export', [ArticleWordCrudController::class, 'export'])->name('admin.article-word.export');
+    Route::crud('article-word', ArticleWordCrudController::class);
+    Route::crud('article-game-session', ArticleGameSessionCrudController::class);
 }); // this should be the absolute last line of this file
 
 /**

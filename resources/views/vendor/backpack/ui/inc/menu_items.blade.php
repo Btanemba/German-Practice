@@ -31,6 +31,35 @@
     </ul>
 </li>
 
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle admin-menu-link" href="#" id="gamesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="la la-gamepad nav-icon" aria-hidden="true"></i>
+        <span>Games</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="gamesDropdown">
+        <li>
+            <a class="dropdown-item" href="{{ backpack_url('article-category') }}">
+                <i class="la la-tags nav-icon" aria-hidden="true"></i> Article Categories
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="{{ backpack_url('article-word') }}">
+                <i class="la la-language nav-icon" aria-hidden="true"></i> Article Vocabulary
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="{{ backpack_url('article-word/import') }}">
+                <i class="la la-file-import nav-icon" aria-hidden="true"></i> Import Vocabulary CSV
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="{{ backpack_url('article-game-session') }}">
+                <i class="la la-chart-bar nav-icon" aria-hidden="true"></i> Game Sessions
+            </a>
+        </li>
+    </ul>
+</li>
+
 <li class="admin-menu-heading">Community</li>
 <li class="nav-item">
     <a class="nav-link admin-menu-link" href="{{ backpack_url('subscriber') }}">

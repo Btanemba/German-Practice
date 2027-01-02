@@ -67,10 +67,9 @@
 @isset($jobsPage)
 <link rel="stylesheet" href="{{ asset('styles/jobs-page.css') }}">
 @endisset
-@if(isset($homeHeader) || isset($publicHeader))
-<link rel="stylesheet" href="{{ asset('styles/german-level-menu.css') }}">
-<script src="{{ asset('js/german-level-menu.js') }}" defer></script>
-@endif
+@isset($gamePage)
+<link rel="stylesheet" href="{{ asset('styles/article-game.css') }}">
+@endisset
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">

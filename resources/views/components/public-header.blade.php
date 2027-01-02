@@ -8,9 +8,7 @@
             <nav class="public-navigation" aria-label="{{ __('messages.team_navigation') }}">
                 <a href="/">{{ __('messages.home') }}</a>
                 <a href="{{ route('team') }}" @if(request()->routeIs('team')) aria-current="page" @endif>Team</a>
-                <a href="{{ route('jobs') }}" @if(request()->routeIs('jobs')) aria-current="page" @endif>{{ __('messages.jobs') }}</a>
-                <a href="{{ route('community-guidelines') }}" @if(request()->routeIs('community-guidelines')) aria-current="page" @endif>{{ __('messages.footer_community_guidelines') }}</a>
-                @include('components.german-level-menu')
+                <a href="{{ route('games.index') }}" @if(request()->routeIs('games.*') || request()->routeIs('game-quest')) aria-current="page" @endif>Games</a>
             </nav>
             <nav class="public-languages" aria-label="{{ __('messages.site_language') }}">
                 <a href="{{ route('language.switch', 'en') }}" lang="en" aria-label="English" @if(App::getLocale() === 'en') aria-current="true" @endif>EN</a>

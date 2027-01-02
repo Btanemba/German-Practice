@@ -166,7 +166,8 @@
                                     <li><a href="javascript:void(0);"
                                             class="contactUsBtn">{{ __('messages.contact') }}</a></li>
                                     <li><a href="{{ route('jobs') }}">{{ __('messages.jobs') }}</a></li>
-                                    <li>@include('components.german-level-menu')</li>
+                                    <li><a href="{{ route('test-german-level') }}">{{ __('messages.test_german_level') }}</a></li>
+                                    <li><a href="{{ route('games.index') }}">{{ __('messages.game_quest') }}</a></li>
 
                                 </ul>
                             </nav>
